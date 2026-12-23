@@ -602,12 +602,17 @@
       document.getElementById("adm-students-table").innerHTML = h + "</tbody>";
     }
 
-    async function resetDB() {
+     {
+         async function resetDB() {
       if (!confirm("Сбросить облачную базу к начальным значениям?")) return;
       db = JSON.parse(JSON.stringify(defaultDB));
+      usersDB = JSON.parse(JSON.stringify(defaultUsers));
       await saveAll();
+      renderUsersTable();
       renderAdminStudents();
+      alert("База пользователей и оценок успешно обновлена!");
     }
+
 
     function renderTeacher() {
       const grp = document.getElementById("group-select").value;
