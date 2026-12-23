@@ -635,26 +635,51 @@
       a.click();
     }
 
-    function uploadCSV(e) {
+        function uploadCSV(e) {
       const f = e.target.files[0];
       if (!f) return;
       const r = new FileReader();
       r.onload = async function(ev) {
         const lines = ev.target.result.split("\n").map(l => l.trim()).filter(Boolean);
+        if (lines.length < 2) return;
+        const grp = document.getElementById("group-select").value;
+        const header = lines[0].split(/[;,]/).map(h => h.trim());
+        const hasAtt = header.length >= 7;
+
+        if (hasAtt) {
+          db[grp].topics = header.slice(2, 7);
+        } else if (header.length >= 6) {
+          db[grp].topics = header.slice(1, 6);
+        }
+
         const list = [];
         for (let i = 1; i < lines.length; i++) {
-          const c = lines[i].split(/[;,]/);
-          if (c.length >= 7) list.push({ name: c[0], att: Number(c[1]) || 80, scores: [Number(c[2])||0, Number(c[3])||0, Number(c[4])||0, Number(c[5])||0, Number(c[6])||0] });
+          const c = lines[i].split(/[;,]/).map(x => x.trim());
+          if (hasAtt && c.length >= 7) {
+            list.push({
+              name: c[0],
+              att: Number(c[1]) || 85,
+              scores: [Number(c[2])||0, Number(c[3])||0, Number(c[4])||0, Number(c[5])||0, Number(c[6])||0]
+            });
+          } else if (!hasAtt && c.length >= 6) {
+            const oldSt = (db[grp].students || []).find(s => s.name.toLowerCase() === c[0].toLowerCase());
+            list.push({
+              name: c[0],
+              att: oldSt ? oldSt.att : 85,
+              scores: [Number(c[1])||0, Number(c[2])||0, Number(c[3])||0, Number(c[4])||0, Number(c[5])||0]
+            });
+          }
         }
         if (list.length) {
-          db[document.getElementById("group-select").value].students = list;
+          db[grp].students = list;
           await saveAll();
           renderTeacher();
-          alert("Ведомость успешно загружена и сохранена в облачную БД!");
+          alert("Ведомость с датами успешно загружена и сохранена в облачную БД!");
         }
       };
       r.readAsText(f);
     }
+
 
     function setLang(l) {
       currentLang = l;
