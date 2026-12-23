@@ -592,12 +592,13 @@
       ];
       document.getElementById("trend-bars").innerHTML = slices.map(s => `<div class="bar-row"><div class="bar-top"><span>${s.name}</span><span>${s.val}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${s.val}%; background:#1d4ed8;"></div></div></div>`).join("");
 
-      let tbl = `<thead><tr><th style="text-align:left;">Обучающийся</th><th>Посещ.</th>${data.topics.map(t => `<th>${t}</th>`).join("")}<th>Итог</th></tr></thead><tbody>`;
+         let tbl = `<thead><tr><th style="text-align:left;">Обучающийся</th><th>Посещ.</th>${data.topics.map(t => `<th>${t}</th>`).join("")}<th>Итог</th></tr></thead><tbody>`;
       data.students.forEach((st, i) => {
         const avg = Math.round(st.scores.reduce((a, b) => a + b, 0) / st.scores.length);
-        tbl += `<tr><td class="st-name" onclick="openModal('${grp}', ${i})">${st.name}</td><td style="${st.att<75?'color:#be123c;font-weight:700;':''}">${st.att}%</td>${st.scores.map(sc => `<td class="${sc<50?'heat-red':sc<75?'heat-yellow':'heat-green'}">${sc}%</td>`).join("")}<td><b>${avg}%</b></td></tr>`;
+        tbl += `<tr><td class="st-name" onclick="openModal('${grp}', ${i})">${st.name}</td><td style="${st.att<75?'color:#be123c;font-weight:700;':''}">${st.att}%</td>${st.scores.map(sc => `<td class="${sc<50?'heat-red':sc<75?'heat-yellow':'heat-green'}">${sc}</td>`).join("")}<td><b>${avg}</b></td></tr>`;
       });
       document.getElementById("heatmap-table").innerHTML = tbl + "</tbody>";
+
     }
 
     function openModal(grp, idx) {
