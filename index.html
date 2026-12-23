@@ -50,6 +50,7 @@
     .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn { padding: 9px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: #1e293b; transition: 0.15s; }
     .btn:hover { background: #f8fafc; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: #2563eb; color: #fff; border-color: #2563eb; }
     .btn-primary:hover { background: #1d4ed8; }
     .btn-danger { background: #e11d48; color: #fff; border-color: #e11d48; padding: 5px 10px; font-size: 11px; }
@@ -99,7 +100,8 @@
     @media print { .no-print { display: none !important; } }
   </style>
 </head>
-<body>  <header class="no-print">
+<body>
+  <header class="no-print">
     <div class="header-inner">
       <div class="logo-box">
         <div class="logo-icon">AI</div>
@@ -145,7 +147,7 @@
       <div class="charts-grid">
         <div class="card">
           <h2 style="font-size:18px; margin-bottom:4px; color:#1e3a8a;">1. Создание пользователей и генерация паролей</h2>
-          <p style="font-size:12px; color:#64748b; margin-bottom:14px;">Создайте учётную запись для преподавателя, студента или администрации — вход сразу станет доступен.</p>
+          <p style="font-size:12px; color:#64748b; margin-bottom:14px;">Создайте учётную запись для преподавателя, студента или администрации — вход сразу станет доступен на любом ПК.</p>
           <div style="display:flex; flex-direction:column; gap:10px;">
             <input id="u-fullname" type="text" placeholder="ФИО пользователя (напр. Жумабаева А.К.)" />
             <select id="u-role">
@@ -171,7 +173,7 @@
 
         <div class="card">
           <h2 style="font-size:18px; margin-bottom:4px; color:#1e3a8a;">2. База данных студентов и оценок (СКаиП)</h2>
-          <p style="font-size:12px; color:#64748b; margin-bottom:14px;">Добавляйте студентов в любую группу колледжа — данные сохраняются в БД браузера.</p>
+          <p style="font-size:12px; color:#64748b; margin-bottom:14px;">Добавляйте студентов в любую группу колледжа — данные автоматически синхронизируются в облаке.</p>
           <div style="display:flex; flex-direction:column; gap:10px;">
             <select id="adm-grp" onchange="renderAdminStudents()">
               <option value="ВТ-21">Группа ВТ-21 (Вычислительная техника)</option>
@@ -276,7 +278,6 @@
       </div>
     </section>
 
-    <!-- МОДАЛЬНОЕ ОКНО СТУДЕНТА -->
     <div id="st-modal" class="modal-bg hidden">
       <div class="modal-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -287,7 +288,6 @@
       </div>
     </div>
 
-    <!-- 4. КАБИНЕТ СТУДЕНТА -->
     <section id="view-student" class="hidden">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:20px;">
@@ -329,7 +329,6 @@
       </div>
     </section>
 
-    <!-- 5. КАБИНЕТ АДМИНИСТРАЦИИ -->
     <section id="view-management" class="hidden">
       <div class="card">
         <h2 style="font-size:20px; margin-bottom:6px; color:#1e3a8a;">Сводная аналитика КГКП «Сарыкольский колледж агробизнеса и права»</h2>
@@ -344,6 +343,9 @@
     </section>
   </main>
   <script>
+   const FIREBASE_URL = "https://skaip-723c0-default-rtdb." + "asia-southeast1.firebasedatabase.app/skaip_data.json";
+
+
     const defaultDB = {
       "ВТ-21": {
         subject: "Основы алгоритмизации и программирования",
@@ -390,18 +392,59 @@
       { login: "administrator", pass: "0134i1qjd", role: "admin", fullname: "Главный Администратор СКаиП" }
     ];
 
-    let db = JSON.parse(localStorage.getItem("skaip_db")) || JSON.parse(JSON.stringify(defaultDB));
-    let usersDB = JSON.parse(localStorage.getItem("skaip_users")) || JSON.parse(JSON.stringify(defaultUsers));
+    let db = JSON.parse(JSON.stringify(defaultDB));
+    let usersDB = JSON.parse(JSON.stringify(defaultUsers));
+    let currentLang = 'ru';
 
-    function saveAll() {
-      localStorage.setItem("skaip_db", JSON.stringify(db));
-      localStorage.setItem("skaip_users", JSON.stringify(usersDB));
+    async function loadFromCloud() {
+      const btn = document.getElementById("btn-login-submit");
+      const err = document.getElementById("auth-err");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = currentLang === 'ru' ? "Синхронизация с облачной БД..." : "Бұлтты ДҚ-мен синхрондау...";
+      }
+      try {
+        const res = await fetch(FIREBASE_URL + "?t=" + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.db && data.usersDB) {
+            db = data.db;
+            usersDB = data.usersDB;
+            Object.keys(db).forEach(g => { if (!db[g].students) db[g].students = []; });
+          } else {
+            await saveAll();
+          }
+        }
+      } catch (e) {
+        if (err) err.textContent = "Ошибка сети: не удалось загрузить облачную базу.";
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = currentLang === 'ru' ? "Войти в систему" : "Жүйеге кіру";
+        }
+      }
     }
 
-    function checkAuth() {
+    async function saveAll() {
+      try {
+        await fetch(FIREBASE_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ db, usersDB })
+        });
+      } catch (e) {
+        alert("Ошибка сохранения данных в облако Firebase. Проверьте интернет-соединение.");
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", loadFromCloud);
+
+    async function checkAuth() {
       const login = document.getElementById("auth-login").value.trim().toLowerCase();
       const pass = document.getElementById("auth-pass").value.trim();
       const err = document.getElementById("auth-err");
+      err.textContent = "Проверка доступа...";
+      await loadFromCloud();
       const found = usersDB.find(u => u.login.toLowerCase() === login && u.pass === pass);
       if (found) {
         err.textContent = "";
@@ -439,7 +482,7 @@
       document.getElementById("u-pass").value = p;
     }
 
-    function createUser() {
+    async function createUser() {
       const fullname = document.getElementById("u-fullname").value.trim();
       const role = document.getElementById("u-role").value;
       const login = document.getElementById("u-login").value.trim().toLowerCase();
@@ -447,19 +490,20 @@
       if (!fullname || !login || !pass) { alert("Заполните ФИО, логин и пароль!"); return; }
       if (usersDB.some(u => u.login === login)) { alert("Такой логин уже существует!"); return; }
 
+      document.getElementById("u-msg").textContent = "Сохранение в облачную БД...";
       usersDB.push({ login, pass, role, fullname });
-      saveAll();
+      await saveAll();
       renderUsersTable();
-      document.getElementById("u-msg").textContent = `Создан: ${fullname} | Логин: ${login} | Пароль: ${pass}`;
+      document.getElementById("u-msg").textContent = `Сохранено в облаке: ${fullname} | Логин: ${login} | Пароль: ${pass}`;
       document.getElementById("u-fullname").value = "";
       document.getElementById("u-login").value = "";
       document.getElementById("u-pass").value = "";
     }
 
-    function deleteUser(idx) {
+    async function deleteUser(idx) {
       if (usersDB[idx].login === "administrator") return;
       usersDB.splice(idx, 1);
-      saveAll();
+      await saveAll();
       renderUsersTable();
     }
 
@@ -472,7 +516,7 @@
       document.getElementById("users-table").innerHTML = h + "</tbody>";
     }
 
-    function addStudent() {
+    async function addStudent() {
       const grp = document.getElementById("adm-grp").value;
       const name = document.getElementById("new-name").value.trim();
       const att = Number(document.getElementById("new-att").value) || 85;
@@ -480,32 +524,35 @@
       while (scores.length < 5) scores.push(70);
       if (!name) return;
 
+      document.getElementById("adm-msg").textContent = "Сохранение в облачную БД...";
+      if (!db[grp].students) db[grp].students = [];
       db[grp].students.push({ name, att, scores: scores.slice(0, 5) });
-      saveAll();
+      await saveAll();
       renderAdminStudents();
       document.getElementById("new-name").value = "";
-      document.getElementById("adm-msg").textContent = `Студент «${name}» сохранён в базу группы ${grp}!`;
+      document.getElementById("adm-msg").textContent = `Студент «${name}» сохранён в облачную базу группы ${grp}!`;
     }
 
-    function deleteStudent(grp, idx) {
+    async function deleteStudent(grp, idx) {
       db[grp].students.splice(idx, 1);
-      saveAll();
+      await saveAll();
       renderAdminStudents();
     }
 
     function renderAdminStudents() {
       const grp = document.getElementById("adm-grp").value;
+      const list = db[grp].students || [];
       let h = `<thead><tr><th style="text-align:left;">ФИО студента</th><th>Посещ.</th><th>Оценки</th><th></th></tr></thead><tbody>`;
-      db[grp].students.forEach((s, i) => {
+      list.forEach((s, i) => {
         h += `<tr><td style="text-align:left;">${s.name}</td><td>${s.att}%</td><td>${s.scores.join(", ")}</td><td><button class="btn btn-danger" onclick="deleteStudent('${grp}', ${i})">✕</button></td></tr>`;
       });
       document.getElementById("adm-students-table").innerHTML = h + "</tbody>";
     }
 
-    function resetDB() {
-      if (!confirm("Сбросить базу студентов к начальным значениям?")) return;
+    async function resetDB() {
+      if (!confirm("Сбросить облачную базу студентов к начальным значениям?")) return;
       db = JSON.parse(JSON.stringify(defaultDB));
-      saveAll();
+      await saveAll();
       renderAdminStudents();
     }
 
@@ -513,7 +560,7 @@
       const grp = document.getElementById("group-select").value;
       const data = db[grp];
       document.getElementById("subject-display").textContent = data.subject;
-      if (!data.students.length) return;
+      if (!data.students || !data.students.length) return;
 
       const tAvgs = data.topics.map((_, idx) => Math.round(data.students.reduce((a, s) => a + s.scores[idx], 0) / data.students.length));
       const totalAvg = (tAvgs.reduce((a, b) => a + b, 0) / tAvgs.length).toFixed(1);
@@ -592,19 +639,25 @@
       const f = e.target.files[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = function(ev) {
+      r.onload = async function(ev) {
         const lines = ev.target.result.split("\n").map(l => l.trim()).filter(Boolean);
         const list = [];
         for (let i = 1; i < lines.length; i++) {
           const c = lines[i].split(/[;,]/);
           if (c.length >= 7) list.push({ name: c[0], att: Number(c[1]) || 80, scores: [Number(c[2])||0, Number(c[3])||0, Number(c[4])||0, Number(c[5])||0, Number(c[6])||0] });
         }
-        if (list.length) { db[document.getElementById("group-select").value].students = list; saveAll(); renderTeacher(); alert("Ведомость успешно загружена и сохранена в БД!"); }
+        if (list.length) {
+          db[document.getElementById("group-select").value].students = list;
+          await saveAll();
+          renderTeacher();
+          alert("Ведомость успешно загружена и сохранена в облачную БД!");
+        }
       };
       r.readAsText(f);
     }
 
     function setLang(l) {
+      currentLang = l;
       document.getElementById("btn-ru").className = l === "ru" ? "lang-btn active" : "lang-btn";
       document.getElementById("btn-kz").className = l === "kz" ? "lang-btn active" : "lang-btn";
       document.getElementById("college-sub").textContent = l === "ru" ? "КГКП «Сарыкольский колледж агробизнеса и права»" : "КМҚК «Сарыкөл агробизнес және құқық колледжі»";
@@ -615,4 +668,3 @@
   </script>
 </body>
 </html>
-
