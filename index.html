@@ -3,741 +3,1023 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BilimPulse AI — КГКП «Сарыкольский колледж агробизнеса и права» (СКаиП)</title>
+  <title>Сарыкольский колледж Агробизнеса и Права — Образовательная платформа</title>
   <style>
     :root {
-      --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --primary-bg: #eff6ff;
+      --navy: #0f294a;
+      --blue: #1d4ed8;
+      --blue-hover: #1e40af;
+      --blue-light: #eff6ff;
+      --blue-border: #bfdbfe;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: #cbd5e1;
+      --danger: #be123c;
+      --success: #15803d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
-    header { background: linear-gradient(135deg, #172554 0%, #1e40af 55%, #2563eb 100%); color: #fff; padding: 14px 24px; box-shadow: 0 4px 12px rgba(30,58,138,0.2); }
-    .header-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-    .logo-box { display: flex; align-items: center; gap: 12px; }
-    .logo-icon { width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
-    .logo-title { font-size: 19px; font-weight: 700; }
-    .logo-title span { color: #93c5fd; font-weight: 400; font-size: 14px; }
-    .logo-sub { font-size: 12px; color: #dbeafe; }
-    .controls { display: flex; align-items: center; gap: 12px; }
-    .lang-switch { background: rgba(255,255,255,0.15); padding: 4px; border-radius: 8px; display: flex; gap: 4px; }
-    .lang-btn { border: none; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; background: transparent; color: #fff; }
-    .lang-btn.active { background: #fff; color: #1e3a8a; }
-    .role-pill { background: rgba(255,255,255,0.16); padding: 6px 12px; border-radius: 8px; font-size: 12px; display: none; align-items: center; gap: 10px; }
-    .logout-btn { background: none; border: none; color: #fde047; font-weight: 700; text-decoration: underline; cursor: pointer; font-size: 12px; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+    
+    header { background: linear-gradient(135deg, #0c1e38 0%, #173b6c 55%, #1d4ed8 100%); color: #fff; padding: 16px 24px; box-shadow: 0 4px 14px rgba(15,41,74,0.25); border-bottom: 3px solid #3b82f6; }
+    .header-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .emblem { width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,0.14); border: 1.5px solid rgba(255,255,255,0.35); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; letter-spacing: 0.5px; color: #fff; }
+    .college-name { font-size: 19px; font-weight: 700; letter-spacing: 0.2px; }
+    .college-sub { font-size: 12px; color: #bfdbfe; }
+    
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .lang-box { background: rgba(255,255,255,0.15); padding: 4px; border-radius: 8px; display: flex; gap: 4px; }
+    .lang-btn { border: none; padding: 5px 11px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; background: transparent; color: #fff; transition: 0.15s; }
+    .lang-btn.active { background: #fff; color: var(--navy); }
+    .user-pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25); padding: 6px 14px; border-radius: 8px; font-size: 12px; display: none; align-items: center; gap: 12px; }
+    .btn-out { background: #ef4444; border: none; color: #fff; padding: 4px 10px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 11px; }
 
-    main { max-width: 1200px; width: 100%; margin: 24px auto; padding: 0 20px; flex: 1; }
+    main { max-width: 1240px; width: 100%; margin: 24px auto; padding: 0 20px; flex: 1; }
     .hidden { display: none !important; }
-    .card { background: var(--card); border-radius: 16px; border: 1px solid var(--border); padding: 24px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); margin-bottom: 20px; }
+    .card { background: var(--card); border-radius: 14px; border: 1px solid #e2e8f0; padding: 22px; box-shadow: 0 2px 10px rgba(15,41,74,0.05); margin-bottom: 20px; }
+    .section-title { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .section-desc { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
 
-    .login-wrap { max-width: 440px; margin: 40px auto; }
-    .pill-badge { display: inline-block; background: var(--primary-bg); color: var(--primary); border: 1px solid #bfdbfe; padding: 4px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; margin-bottom: 10px; }
-    .auth-fields { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
-    .auth-err { color: #be123c; font-size: 12px; font-weight: 600; text-align: center; min-height: 18px; }
-    .disclaimer { text-align: center; font-size: 11px; color: #94a3b8; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+    /* Экран входа */
+    .splash-wrap { max-width: 460px; margin: 40px auto; text-align: center; }
+    .splash-badge { display: inline-block; background: var(--blue-light); color: var(--blue); border: 1px solid var(--blue-border); padding: 5px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; margin-bottom: 12px; }
+    .splash-title { font-size: 24px; font-weight: 800; color: var(--navy); margin-bottom: 8px; line-height: 1.3; }
+    .form-col { display: flex; flex-direction: column; gap: 12px; text-align: left; }
+    .form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    
+    label.lbl { font-size: 11px; font-weight: 700; color: var(--navy); text-transform: uppercase; display: block; margin-bottom: 4px; }
+    input[type="text"], input[type="password"], input[type="number"], input[type="date"], select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; font-family: inherit; background: #fff; color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29,78,216,0.14); }
 
-    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
-    .toolbar-left { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-    .field-lbl { font-size: 11px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 4px; text-transform: uppercase; }
-    select, input[type="text"], input[type="password"], input[type="number"] { padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; background: #fff; }
-    select:focus, input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
-    .subject-pill { background: #eff6ff; color: #1e40af; border: 1px solid #dbeafe; padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
-    .btn { padding: 9px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: #1e293b; transition: 0.15s; }
+    .btn { padding: 9px 15px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: #fff; color: var(--navy); transition: 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn:hover { background: #f8fafc; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-primary { background: #2563eb; color: #fff; border-color: #2563eb; }
-    .btn-primary:hover { background: #1d4ed8; }
-    .btn-danger { background: #e11d48; color: #fff; border-color: #e11d48; padding: 5px 10px; font-size: 11px; }
-    .btn-dark { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .btn-primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); padding: 5px 10px; font-size: 12px; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
-    .kpi-card { background: #fff; padding: 18px; border-radius: 14px; border: 1px solid var(--border); }
-    .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .kpi-val { font-size: 26px; font-weight: 800; margin: 4px 0; color: #1e3a8a; }
-    .kpi-sub { font-size: 12px; color: #2563eb; font-weight: 500; }
-    .kpi-val.danger { color: #be123c; font-size: 18px; }
-    .kpi-val.warn { color: #d97706; }
+    /* Навигационные кнопки кабинетов */
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; background: #fff; padding: 12px; border-radius: 14px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(15,41,74,0.04); }
+    .tab-btn { padding: 10px 16px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid var(--blue-border); background: var(--blue-light); color: var(--navy); transition: 0.15s; }
+    .tab-btn.active, .tab-btn:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
 
-    .ai-box { background: linear-gradient(to right, #eff6ff, #f0f9ff); border: 1px solid #bfdbfe; border-radius: 14px; padding: 20px; margin-bottom: 20px; }
-    .ai-badge { background: #2563eb; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; text-transform: uppercase; }
-    .ai-title { font-size: 16px; font-weight: 700; color: #1e3a8a; margin-left: 8px; }
-    .ai-text { margin-top: 10px; font-size: 14px; color: #1e293b; display: flex; flex-direction: column; gap: 6px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; background: #fff; }
+    th, td { border: 1px solid #cbd5e1; padding: 9px 10px; text-align: center; }
+    th { background: #dbeafe; color: var(--navy); font-weight: 700; }
+    td.left { text-align: left; }
 
-    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; margin-bottom: 20px; }
-    .bar-row { margin-bottom: 12px; }
-    .bar-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
-    .bar-track { background: #e2e8f0; height: 12px; border-radius: 99px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 99px; }
+    .score-good { background: #dcfce7; color: #166534; font-weight: 700; }
+    .score-mid { background: #fef9c3; color: #854d0e; font-weight: 700; }
+    .score-low { background: #fee2e2; color: #991b1b; font-weight: 700; }
 
-    .main-split { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
-    @media (max-width: 900px) { .main-split { grid-template-columns: 1fr; } }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 12px; }
-    th, td { border: 1px solid #e2e8f0; padding: 9px 8px; text-align: center; }
-    th { background: #eff6ff; font-weight: 700; color: #1e3a8a; }
-    td.st-name { text-align: left; font-weight: 600; color: #1d4ed8; text-decoration: underline; cursor: pointer; }
-    .heat-red { background: #fee2e2 !important; color: #991b1b; font-weight: 700; }
-    .heat-yellow { background: #fef3c7 !important; color: #92400e; font-weight: 600; }
-    .heat-green { background: #dbeafe !important; color: #1e40af; font-weight: 600; }
-
-    .chat-box { height: 230px; overflow-y: auto; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; margin: 10px 0; font-size: 12px; }
-    .msg-ai { background: #dbeafe; color: #1e3a8a; padding: 8px 12px; border-radius: 10px; align-self: flex-start; max-width: 90%; }
-    .msg-user { background: #e2e8f0; color: #0f172a; padding: 8px 12px; border-radius: 10px; align-self: flex-end; max-width: 85%; }
-    .quick-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .q-btn { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; border-radius: 6px; padding: 4px 8px; font-size: 11px; cursor: pointer; font-weight: 600; }
-    .chat-input-row { display: flex; gap: 6px; }
-    .chat-input-row input { flex: 1; }
-
-    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
-    .modal-card { background: #fff; border-radius: 16px; max-width: 480px; width: 100%; padding: 24px; }
-    .task-card { background: #f8fafc; border: 1px solid var(--border); padding: 12px; border-radius: 10px; margin-top: 10px; font-size: 13px; }
-    .sol-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 8px; border-radius: 6px; margin-top: 8px; font-family: monospace; font-size: 12px; color: #1e3a8a; }
-    @media print { .no-print { display: none !important; } }
+    /* Новости и события */
+    .news-card { border: 1px solid #cbd5e1; border-radius: 12px; padding: 18px; background: #fff; margin-bottom: 16px; }
+    .news-img { max-width: 100%; max-height: 340px; border-radius: 10px; margin: 12px 0; object-fit: cover; border: 1px solid #e2e8f0; }
+    .comment-box { background: #f8fafc; border-top: 1px solid #e2e8f0; margin-top: 12px; padding-top: 12px; }
+    .comment-item { background: #fff; border: 1px solid #e2e8f0; padding: 8px 12px; border-radius: 8px; margin-bottom: 6px; font-size: 12px; }
+    .badge-future { background: #dbeafe; color: #1e40af; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+    .badge-past { background: #e2e8f0; color: #334155; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+    .winner-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 12px; border-radius: 8px; margin-top: 10px; font-size: 13px; color: var(--navy); }
   </style>
-</head>
-<body>
-  <header class="no-print">
+</head><body>
+  <header>
     <div class="header-inner">
-      <div class="logo-box">
-        <div class="logo-icon">AI</div>
+      <div class="brand">
+        <div class="emblem">СКаиП</div>
         <div>
-          <div class="logo-title">BilimPulse AI <span>| СКаиП</span></div>
-          <div id="college-sub" class="logo-sub">КГКП «Сарыкольский колледж агробизнеса и права»</div>
+          <div id="hdr-title" class="college-name">Сарыкольский колледж Агробизнеса и Права</div>
+          <div id="hdr-sub" class="college-sub">Единая информационно-образовательная платформа</div>
         </div>
       </div>
-      <div class="controls">
-        <div class="lang-switch">
+      <div class="header-right">
+        <div class="lang-box">
           <button type="button" id="btn-ru" class="lang-btn active" onclick="setLang('ru')">RU</button>
           <button type="button" id="btn-kz" class="lang-btn" onclick="setLang('kz')">KZ</button>
         </div>
-        <div id="user-badge" class="role-pill">
-          <span id="role-label">Роль</span>
-          <button type="button" id="btn-logout" class="logout-btn" onclick="logout()">Выйти</button>
+        <div id="user-pill" class="user-pill">
+          <span id="user-info">Пользователь</span>
+          <button type="button" id="btn-logout" class="btn-out" onclick="logout()">Выйти</button>
         </div>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 1. ЭКРАН ВХОДА -->
-    <section id="login-screen" class="login-wrap">
+    <!-- 1. ЗАСТАВКА И ВХОД В СИСТЕМУ -->
+    <section id="view-login" class="splash-wrap">
       <div class="card">
-        <div style="text-align:center;">
-          <span class="pill-badge">КГКП «Сарыкольский колледж агробизнеса и права»</span>
-          <h1 id="login-title" style="font-size:22px; margin-bottom:6px;">Авторизация в BilimPulse AI</h1>
-          <p style="font-size:13px; color:#64748b;">Введите персональный логин и пароль для входа в систему</p>
+        <span id="sp-badge" class="splash-badge">КГКП «Сарыкольский колледж Агробизнеса и Права»</span>
+        <h1 id="sp-title" class="splash-title">Сарыкольский колледж Агробизнеса и Права</h1>
+        <p id="sp-desc" class="section-desc">Введите логин и пароль для входа в личный кабинет</p>
+        
+        <div class="form-col">
+          <div>
+            <label id="lbl-login" class="lbl">Логин</label>
+            <input id="in-login" type="text" placeholder="Введите логин" autocomplete="off" />
+          </div>
+          <div>
+            <label id="lbl-pass" class="lbl">Пароль</label>
+            <input id="in-pass" type="password" placeholder="Введите пароль" onkeydown="if(event.key==='Enter') handleLogin()" />
+          </div>
+          <button type="button" id="btn-login" class="btn btn-primary" style="width:100%; padding:12px; font-size:14px;" onclick="handleLogin()">Войти в систему</button>
+          <div id="login-err" style="color:#be123c; font-size:12px; font-weight:700; text-align:center; min-height:18px;"></div>
         </div>
-        <div class="auth-fields">
-          <input id="auth-login" type="text" placeholder="Логин" autocomplete="off" />
-          <input id="auth-pass" type="password" placeholder="Пароль" onkeydown="if(event.key==='Enter') checkAuth()" />
-          <button type="button" class="btn btn-primary" style="padding:11px; font-size:14px;" id="btn-login-submit" onclick="checkAuth()">Войти в систему</button>
-          <div id="auth-err" class="auth-err"></div>
-        </div>
-        <div class="disclaimer">Доступ предоставляется администратором колледжа. AI выступает инструментом аналитической поддержки.</div>
       </div>
     </section>
 
-    <!-- 2. КАБИНЕТ АДМИНИСТРАТОРА -->
+    <!-- 2. КАБИНЕТ ГЛАВНОГО АДМИНИСТРАТОРА (skaipadmin) -->
     <section id="view-admin" class="hidden">
-      <div class="charts-grid">
-        <div class="card">
-          <h2 style="font-size:18px; margin-bottom:4px; color:#1e3a8a;">1. Создание пользователей и генерация паролей</h2>
-          <p style="font-size:12px; color:#64748b; margin-bottom:14px;">Создайте учётную запись для преподавателя, студента или администрации — вход сразу станет доступен на любом ПК.</p>
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <input id="u-fullname" type="text" placeholder="ФИО пользователя (напр. Жумабаева А.К.)" />
+      <div class="nav-tabs">
+        <button type="button" class="tab-btn active" onclick="switchSubTab('admin', 'adm-users', this)">1. Логины и пароли</button>
+        <button type="button" class="tab-btn" onclick="switchSubTab('admin', 'adm-groups', this)">2. База групп и дисциплин</button>
+        <button type="button" class="tab-btn" onclick="switchSubTab('admin', 'adm-teachers', this)">3. База преподавателей (Кураторы)</button>
+        <button type="button" class="tab-btn" onclick="switchSubTab('admin', 'adm-students', this)">4. База студентов (Просмотр)</button>
+        <button type="button" class="tab-btn" onclick="switchSubTab('admin', 'adm-events', this)">5. Мероприятия и события</button>
+        <button type="button" class="tab-btn" onclick="switchSubTab('admin', 'adm-news', this)">6. Новости</button>
+      </div>
+
+      <!-- Вкладка 1: Пользователи -->
+      <div id="adm-users" class="subtab-admin card">
+        <h2 class="section-title">Управление учётными записями (Логины и пароли)</h2>
+        <p class="section-desc">Создавайте аккаунты для администрации, преподавателей и студентов.</p>
+        <div class="grid-2">
+          <div class="form-col">
+            <input id="u-name" type="text" placeholder="ФИО полностью (напр. Султанова А.Н.)" />
             <select id="u-role">
-              <option value="teacher">Роль: Преподаватель</option>
-              <option value="student">Роль: Обучающийся (Студент)</option>
+              <option value="teacher">Роль: Преподаватель / Куратор</option>
+              <option value="student">Роль: Студент</option>
               <option value="management">Роль: Администрация колледжа</option>
-              <option value="admin">Роль: Администратор</option>
+              <option value="admin">Роль: Главный администратор</option>
             </select>
-            <input id="u-login" type="text" placeholder="Придумайте логин (напр. zhumabaeva)" />
-            <div style="display:flex; gap:8px;">
+            <input id="u-login" type="text" placeholder="Логин (латиницей)" />
+            <div class="form-row">
               <input id="u-pass" type="text" placeholder="Пароль" style="flex:1;" />
-              <button type="button" class="btn" onclick="genPassword()">🎲 Сгенерировать пароль</button>
+              <button type="button" class="btn" onclick="genPass('u-pass')">Сгенерировать</button>
             </div>
-            <button type="button" class="btn btn-primary" style="padding:10px;" onclick="createUser()">+ Создать пользователя и сохранить в БД</button>
-            <div id="u-msg" style="font-size:12px; color:#1d4ed8; font-weight:600;"></div>
-          </div>
-
-          <h3 style="font-size:14px; margin-top:20px; margin-bottom:6px; color:#1e3a8a;">База учётных записей системы:</h3>
-          <div style="overflow-x:auto;">
-            <table id="users-table"></table>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2 style="font-size:18px; margin-bottom:4px; color:#1e3a8a;">2. База данных студентов и оценок (СКаиП)</h2>
-          <p style="font-size:12px; color:#64748b; margin-bottom:14px;">Добавляйте студентов в любую группу колледжа — данные автоматически синхронизируются в облаке.</p>
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <select id="adm-grp" onchange="renderAdminStudents()">
-              <option value="ВТ-21">Группа ВТ-21 (Вычислительная техника)</option>
-              <option value="ПР-22">Группа ПР-22 (Правоведение)</option>
-              <option value="УА-21">Группа УА-21 (Учёт и аудит)</option>
-              <option value="МСХ-21">Группа МСХ-21 (Механизация СХ)</option>
-            </select>
-                        <select id="adm-subj" onchange="renderAdminStudents()">
-              <option value="КМ1">КМ1 — Султанова А.Н.</option>
-              <option value="КМ2">КМ2 — Харабарь И.В.</option>
-              <option value="КМ3">КМ3 — Довгун В.С.</option>
-              <option value="ПО">ПО — Енкулев А.А.</option>
-            </select>
-
-            <input id="new-name" type="text" placeholder="ФИО студента (напр. Болатов Нурлан)" />
-            <div style="display:flex; gap:8px; align-items:center;">
-              <input id="new-att" type="number" value="85" placeholder="Посещ. %" style="width:110px;" />
-              <input id="new-scores" type="text" value="80, 75, 48, 65, 78" placeholder="5 оценок через запятую" style="flex:1;" />
-            </div>
-            <button type="button" class="btn btn-primary" style="padding:10px;" onclick="addStudent()">+ Добавить студента в базу</button>
-            <div id="adm-msg" style="font-size:12px; color:#1d4ed8; font-weight:600;"></div>
-          </div>
-
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px;">
-            <h3 style="font-size:14px; color:#1e3a8a;">Студенты выбранной группы:</h3>
-            <button type="button" class="btn" style="font-size:11px; padding:4px 8px;" onclick="resetDB()">Сбросить БД по умолчанию</button>
+            <button type="button" class="btn btn-primary" onclick="addUser()">+ Создать аккаунт</button>
           </div>
           <div style="overflow-x:auto;">
-            <table id="adm-students-table"></table>
+            <table id="tbl-users"></table>
           </div>
         </div>
+      </div>
+
+      <!-- Вкладка 2: Группы и дисциплины -->
+      <div id="adm-groups" class="subtab-admin card hidden">
+        <h2 class="section-title">База данных всех групп и учебных дисциплин</h2>
+        <p class="section-desc">Добавьте группы колледжа и привяжите дисциплины к преподавателям.</p>
+        <div class="grid-2">
+          <div class="form-col">
+            <h3 style="font-size:15px; color:var(--navy);">Добавить учебную группу</h3>
+            <input id="g-name" type="text" placeholder="Название группы (напр. ВТ-21)" />
+            <input id="g-spec" type="text" placeholder="Специальность (напр. Вычислительная техника)" />
+            <button type="button" class="btn btn-primary" onclick="addGroup()">+ Добавить группу</button>
+            <table id="tbl-groups"></table>
+          </div>
+          <div class="form-col">
+            <h3 style="font-size:15px; color:var(--navy);">Добавить дисциплину для группы</h3>
+            <select id="d-grp"></select>
+            <input id="d-name" type="text" placeholder="Название дисциплины (напр. КМ1 или Информатика)" />
+            <input id="d-teacher" type="text" placeholder="ФИО преподавателя (напр. Султанова А.Н.)" />
+            <button type="button" class="btn btn-primary" onclick="addDiscipline()">+ Добавить дисциплину</button>
+            <table id="tbl-disciplines"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вкладка 3: База преподавателей -->
+      <div id="adm-teachers" class="subtab-admin card hidden">
+        <h2 class="section-title">База данных преподавателей и кураторов</h2>
+        <p class="section-desc">Укажите ФИО, год рождения, должность и закреплённую за куратором группу.</p>
+        <div class="grid-2">
+          <div class="form-col">
+            <input id="t-fio" type="text" placeholder="ФИО преподавателя (должно совпадать с аккаунтом)" />
+            <input id="t-birth" type="text" placeholder="Год рождения (напр. 1985)" />
+            <input id="t-pos" type="text" placeholder="Должность (напр. Преподаватель спецдисциплин)" />
+            <label class="lbl">Куратор группы:</label>
+            <select id="t-curator-grp"></select>
+            <button type="button" class="btn btn-primary" onclick="addTeacherInfo()">+ Сохранить в базу преподавателей</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table id="tbl-teachers"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вкладка 4: Просмотр студентов (общий компонент) -->
+      <div id="adm-students" class="subtab-admin card hidden">
+        <h2 class="section-title">База данных студентов (Оценки, пропуски, активность)</h2>
+        <div id="shared-st-search-adm"></div>
+      </div>
+
+      <!-- Вкладка 5: Мероприятия (общий компонент) -->
+      <div id="adm-events" class="subtab-admin card hidden">
+        <div id="shared-events-editor-adm"></div>
+      </div>
+
+      <!-- Вкладка 6: Новости (общий компонент) -->
+      <div id="adm-news" class="subtab-admin card hidden">
+        <div id="shared-news-editor-adm"></div>
       </div>
     </section>
 
-    <!-- 3. КАБИНЕТ ПРЕПОДАВАТЕЛЯ -->
-    <section id="view-teacher" class="hidden">
-      <div class="card toolbar no-print">
-        <div class="toolbar-left">
-          <div>
-            <span class="field-lbl">Учебная группа</span>
-            <select id="group-select" onchange="renderTeacher()">
-              <option value="ВТ-21">ВТ-21 (Вычислительная техника)</option>
-              <option value="ПР-22">ПР-22 (Правоведение)</option>
-              <option value="УА-21">УА-21 (Учёт и аудит)</option>
-              <option value="МСХ-21">МСХ-21 (Механизация СХ)</option>
-            </select>
-          </div>
-          <div>
-            <span class="field-lbl">Дисциплина</span>
-                        <select id="subject-select" onchange="renderTeacher()">
-              <option value="КМ1">КМ1 — Султанова А.Н.</option>
-              <option value="КМ2">КМ2 — Харабарь И.В.</option>
-              <option value="КМ3">КМ3 — Довгун В.С.</option>
-              <option value="ПО">ПО — Енкулев А.А.</option>
-            </select>
-
-          </div>
-        </div>
-        <div class="btn-group">
-          <button type="button" class="btn" onclick="downloadCSV()">⬇ Шаблон CSV</button>
-          <label class="btn btn-primary" style="cursor:pointer;">⬆ Загрузить CSV<input type="file" accept=".csv" onchange="uploadCSV(event)" class="hidden" /></label>
-          <button type="button" class="btn btn-dark" onclick="window.print()">🖨 Отчёт в PDF</button>
-        </div>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-card"><div class="kpi-lbl">Средний балл группы</div><div id="kpi-avg" class="kpi-val">74.2%</div><div class="kpi-sub">Норма допуска: ≥ 50%</div></div>
-        <div class="kpi-card"><div class="kpi-lbl">Самая сложная тема</div><div id="kpi-topic" class="kpi-val danger">Циклы</div><div id="kpi-tscore" class="kpi-sub" style="color:#be123c;">Освоение: 52%</div></div>
-        <div class="kpi-card"><div class="kpi-lbl">Группа риска (недопуск)</div><div id="kpi-risk" class="kpi-val warn">3 чел.</div><div class="kpi-sub" style="color:#64748b;">Пропуски / падение баллов</div></div>
-        <div class="kpi-card"><div class="kpi-lbl">Средняя посещаемость</div><div id="kpi-att" class="kpi-val" style="color:#1d4ed8;">81%</div><div class="kpi-sub" style="color:#64748b;">За текущий семестр</div></div>
-      </div>
-
-      <div class="ai-box">
-        <div><span class="ai-badge">Explainable AI</span><span class="ai-title">Автоматическая диагностика и первопричины пробелов</span></div>
-        <div id="ai-diag" class="ai-text"></div>
-      </div>
-
-      <div class="charts-grid">
-        <div class="card"><h3 style="font-size:15px; margin-bottom:14px; color:#1e3a8a;">Рейтинг освоения учебных тем (%)</h3><div id="topics-bars"></div></div>
-        <div class="card"><h3 style="font-size:15px; margin-bottom:14px; color:#1e3a8a;">Динамика успеваемости по срезам (РК-1 → РК-2)</h3><div id="trend-bars"></div></div>
-      </div>
-
-      <div class="main-split">
-        <div class="card" style="overflow-x:auto;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <h3 style="font-size:15px; color:#1e3a8a;">Тепловая карта успеваемости (кликните по студенту)</h3>
-            <div style="font-size:11px; display:flex; gap:6px;">
-              <span class="heat-green" style="padding:2px 8px; border-radius:4px;">≥75% Усвоено</span>
-              <span class="heat-yellow" style="padding:2px 8px; border-radius:4px;">50–74% Средне</span>
-              <span class="heat-red" style="padding:2px 8px; border-radius:4px;">&lt;50% Пробел</span>
-            </div>
-          </div>
-          <table id="heatmap-table"></table>
-        </div>
-
-        <div class="card no-print" style="display:flex; flex-direction:column; justify-content:space-between;">
-          <div>
-            <h3 style="font-size:15px; color:#1e3a8a;">AI-помощник преподавателя</h3>
-            <div id="chat-box" class="chat-box">
-              <div class="msg-ai">Здравствуйте! Я проанализировал ведомость группы. Задайте вопрос о сложных темах или студентах в группе риска.</div>
-            </div>
-          </div>
-          <div>
-            <div class="quick-btns">
-              <button type="button" class="q-btn" onclick="quickAsk('Какие темы сложные?')">Сложные темы?</button>
-              <button type="button" class="q-btn" onclick="quickAsk('Кто в группе риска?')">Группа риска?</button>
-              <button type="button" class="q-btn" onclick="quickAsk('План занятий')">План занятий</button>
-            </div>
-            <div class="chat-input-row">
-              <input id="chat-in" type="text" placeholder="Задайте вопрос AI..." onkeydown="if(event.key==='Enter') sendChat()" />
-              <button type="button" class="btn btn-primary" onclick="sendChat()">→</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div id="st-modal" class="modal-bg hidden">
-      <div class="modal-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <div><h3 id="m-name" style="font-size:18px; color:#1e3a8a;">Студент</h3><div id="m-meta" style="font-size:12px; color:#64748b;"></div></div>
-          <button type="button" onclick="document.getElementById('st-modal').classList.add('hidden')" style="border:none; background:none; font-size:18px; cursor:pointer;">✕</button>
-        </div>
-        <div id="m-body" style="display:flex; flex-direction:column; gap:10px; font-size:14px;"></div>
-      </div>
-    </div>
-
-        <section id="view-student" class="hidden">
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid #e2e8f0; padding-bottom:16px; margin-bottom:20px;">
-          <div>
-            <span class="pill-badge">Личный кабинет студента СКаиП</span>
-            <h2 id="st-cabinet-name" style="font-size:22px; margin-top:4px; color:#1e3a8a;">Студент</h2>
-            <p id="st-cabinet-sub" style="font-size:13px; color:#64748b;">Ведомости оценок от преподавателей (КМ1, КМ2, КМ3, ПО)</p>
-          </div>
-          <div id="st-status-box" style="background:#eff6ff; border:1px solid #bfdbfe; padding:10px 14px; border-radius:10px; font-size:12px; color:#1e40af;">
-            <b>Статус обучения:</b> Загрузка данных...
-          </div>
-        </div>
-        <div id="st-subjects-container" style="display:flex; flex-direction:column; gap:18px;"></div>
-      </div>
-    </section>
-
-
+    <!-- 3. КАБИНЕТ АДМИНИСТРАЦИИ КОЛЛЕДЖА -->
     <section id="view-management" class="hidden">
-      <div class="card">
-        <h2 style="font-size:20px; margin-bottom:6px; color:#1e3a8a;">Сводная аналитика КГКП «Сарыкольский колледж агробизнеса и права»</h2>
-        <p style="font-size:13px; color:#64748b; margin-bottom:20px;">Мониторинг успеваемости и посещаемости по специальностям колледжа</p>
-        <div class="kpi-grid">
-          <div class="kpi-card" style="background:#f8fafc;"><div class="kpi-lbl">ВТиПО (гр. ВТ-21, ВТ-31)</div><div class="kpi-val" style="color:#1d4ed8;">76.4%</div><div class="kpi-sub">Посещаемость: 84%</div></div>
-          <div class="kpi-card" style="background:#f8fafc;"><div class="kpi-lbl">Правоведение (гр. ПР-22)</div><div class="kpi-val" style="color:#1e40af;">81.2%</div><div class="kpi-sub">Посещаемость: 89%</div></div>
-          <div class="kpi-card" style="background:#f8fafc;"><div class="kpi-lbl">Учёт и аудит (гр. УА-21)</div><div class="kpi-val warn">71.8%</div><div class="kpi-sub" style="color:#be123c;">Сложный модуль: Налоги РК</div></div>
-          <div class="kpi-card" style="background:#f8fafc;"><div class="kpi-lbl">Механизация СХ (гр. МСХ-21)</div><div class="kpi-val" style="color:#0369a1;">74.5%</div><div class="kpi-sub">Посещаемость: 82%</div></div>
+      <div class="nav-tabs">
+        <button type="button" class="tab-btn active" onclick="switchSubTab('mgmt', 'mgmt-students', this)">База данных студентов</button>
+        <button type="button" class="tab-btn" onclick="switchSubTab('mgmt', 'mgmt-teachers', this)">База преподавателей</button>
+        <button type="button" class="tab-btn" onclick="switchSubTab('mgmt', 'mgmt-events', this)">База мероприятий</button>
+        <button type="button" class="tab-btn" onclick="switchSubTab('mgmt', 'mgmt-news', this)">Новости колледжа</button>
+      </div>
+
+      <div id="mgmt-students" class="subtab-mgmt card">
+        <h2 class="section-title">База данных студентов (Доступно только администрации)</h2>
+        <p class="section-desc">Выберите группу и найдите студента для просмотра оценок, успеваемости, пропусков и активности.</p>
+        <div id="shared-st-search-mgmt"></div>
+      </div>
+
+      <div id="mgmt-teachers" class="subtab-mgmt card hidden">
+        <h2 class="section-title">Преподавательский состав и кураторы групп</h2>
+        <div style="overflow-x:auto;">
+          <table id="tbl-teachers-mgmt"></table>
         </div>
       </div>
+
+      <div id="mgmt-events" class="subtab-mgmt card hidden">
+        <div id="shared-events-editor-mgmt"></div>
+      </div>
+
+      <div id="mgmt-news" class="subtab-mgmt card hidden">
+        <div id="shared-news-editor-mgmt"></div>
+      </div>
     </section>
-  </main>
-    <script>
-    const FIREBASE_URL = "https://skaip-723c0-default-rtdb." + "asia-southeast1.firebasedatabase.app/skaip_v2.json";
 
-    const TEACHERS_MAP = {
-      "КМ1": "Султанова А.Н.",
-      "КМ2": "Харабарь И.В.",
-      "КМ3": "Довгун В.С.",
-      "ПО": "Енкулев А.А."
-    };
+    <!-- 4. КАБИНЕТ ПРЕПОДАВАТЕЛЯ И КУРАТОРА -->
+    <section id="view-teacher" class="hidden">
+      <div class="nav-tabs">
+        <button type="button" class="tab-btn active" onclick="switchSubTab('tch', 'tch-grades', this)">1. Выставление оценок</button>
+        <button type="button" id="btn-tab-curator" class="tab-btn hidden" onclick="switchSubTab('tch', 'tch-curator', this)">2. Моя группа (Куратор)</button>
+        <button type="button" class="tab-btn" onclick="switchSubTab('tch', 'tch-news', this)">Новости</button>
+        <button type="button" class="tab-btn" onclick="switchSubTab('tch', 'tch-events', this)">События</button>
+      </div>
 
-    const baseStudentsVT21 = [
-      { name: "Тришина Дарья", att: 94, scores: [88, 82, 75, 45, 60] },
-      { name: "Жаломская Виктория", att: 95, scores: [95, 94, 91, 89, 92] },
-      { name: "Коновалюк София", att: 88, scores: [88, 88, 76, 64, 89] },
-      { name: "Гиль Аркадий", att: 85, scores: [80, 75, 48, 65, 78] },
-      { name: "Лапчук Артем", att: 85, scores: [80, 75, 48, 65, 78] },
-      { name: "Семенов Артем", att: 85, scores: [80, 75, 48, 65, 78] },
-      { name: "Фоменко Александр", att: 85, scores: [80, 75, 48, 65, 78] }
+      <!-- Журнал оценок -->
+      <div id="tch-grades" class="subtab-tch card">
+        <h2 class="section-title">Журнал успеваемости по дисциплинам</h2>
+  <script>
+    const FIREBASE_URL = "https://skaip-723c0-default-rtdb." + "asia-southeast1.firebasedatabase.app/skaip_platform_v4.json";
+
+    const DEFAULT_USERS = [
+      { login: "skaipadmin", pass: "s1k3a5i7p", role: "admin", fullname: "Главный Администратор СКаиП" }
     ];
 
-    function makeGroupSubjs(stList) {
-      const obj = {};
-      Object.keys(TEACHERS_MAP).forEach(s => {
-        obj[s] = {
-          teacher: TEACHERS_MAP[s],
-          topics: ["10.дек", "11.дек", "12.дек", "13.дек", "14.дек"],
-          students: JSON.parse(JSON.stringify(stList))
-        };
-      });
-      return obj;
+    let appData = {
+      users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
+      groups: [],      // { name, spec }
+      disciplines: [], // { grp, name, teacher, columns: [{date, topic}], grades: { [studentFio]: { [colIdx]: number } } }
+      teachers: [],    // { fio, birth, pos, curatorGrp }
+      students: [],    // { grp, fio, birth, abs, act }
+      events: [],      // { id, date, title, desc, status, winners, published }
+      news: []         // { id, date, title, text, img, published, comments: [{author, text}] }
+    };
+
+    let currentUser = null;
+    let currentLang = "ru";
+
+    const DICT = {
+      ru: {
+        hdrTitle: "Сарыкольский колледж Агробизнеса и Права",
+        hdrSub: "Единая информационно-образовательная платформа",
+        spBadge: "КГКП «Сарыкольский колледж Агробизнеса и Права»",
+        spTitle: "Сарыкольский колледж Агробизнеса и Права",
+        spDesc: "Введите логин и пароль для входа в личный кабинет",
+        lblLogin: "Логин",
+        lblPass: "Пароль",
+        btnLogin: "Войти в систему",
+        btnLogout: "Выйти"
+      },
+      kz: {
+        hdrTitle: "Сарыкөл Агробизнес және Құқық колледжі",
+        hdrSub: "Бірыңғай ақпараттық-білім беру платформасы",
+        spBadge: "КМҚК «Сарыкөл Агробизнес және Құқық колледжі»",
+        spTitle: "Сарыкөл Агробизнес және Құқық колледжі",
+        spDesc: "Жеке кабинетке кіру үшін логин мен құпия сөзді енгізіңіз",
+        lblLogin: "Логин",
+        lblPass: "Құпия сөз",
+        btnLogin: "Жүйеге кіру",
+        btnLogout: "Шығу"
+      }
+    };
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById("btn-ru").className = lang === "ru" ? "lang-btn active" : "lang-btn";
+      document.getElementById("btn-kz").className = lang === "kz" ? "lang-btn active" : "lang-btn";
+      const d = DICT[lang];
+      document.getElementById("hdr-title").textContent = d.hdrTitle;
+      document.getElementById("hdr-sub").textContent = d.hdrSub;
+      document.getElementById("sp-badge").textContent = d.spBadge;
+      document.getElementById("sp-title").textContent = d.spTitle;
+      document.getElementById("sp-desc").textContent = d.spDesc;
+      document.getElementById("lbl-login").textContent = d.lblLogin;
+      document.getElementById("lbl-pass").textContent = d.lblPass;
+      document.getElementById("btn-login").textContent = d.btnLogin;
+      document.getElementById("btn-logout").textContent = d.btnLogout;
     }
 
-    const defaultDB = {
-      "ВТ-21": makeGroupSubjs(baseStudentsVT21),
-      "ПР-22": makeGroupSubjs([{ name: "Ахметова Зарина", att: 95, scores: [92, 94, 88, 85, 90] }]),
-      "УА-21": makeGroupSubjs([{ name: "Калиева Динара", att: 93, scores: [90, 88, 85, 82, 79] }]),
-      "МСХ-21": makeGroupSubjs([{ name: "Омаров Санжар", att: 88, scores: [85, 82, 79, 76, 92] }])
-    };
-
-    const defaultUsers = [
-      { login: "administrator", pass: "0134i1qjd", role: "admin", fullname: "Главный Администратор СКаиП" },
-      { login: "trishinadarya", pass: "9vutv6jy", role: "student", fullname: "Тришина Дарья" },
-      { login: "zhalomskayaviktorya", pass: "7qgs77ns", role: "student", fullname: "Жаломская Виктория" },
-      { login: "konsofiya", pass: "bbejxbcv", role: "student", fullname: "Коновалюк София" },
-      { login: "andreyenk", pass: "j1bnse35", role: "teacher", fullname: "Енкулев А.А." },
-      { login: "sultalexandrnikolayevna", pass: "1111111", role: "teacher", fullname: "Султанова А.Н." },
-      { login: "kharabar", pass: "1111111", role: "teacher", fullname: "Харабарь И.В." },
-      { login: "dovgun", pass: "1111111", role: "teacher", fullname: "Довгун В.С." },
-      { login: "gilark", pass: "7u63f8ge", role: "student", fullname: "Гиль Аркадий" },
-      { login: "lapartem", pass: "1111", role: "student", fullname: "Лапчук Артем" },
-      { login: "semartem", pass: "1111", role: "student", fullname: "Семенов Артем" },
-      { login: "fomaleks", pass: "1111", role: "student", fullname: "Фоменко Александр" }
-    ];
-
-    let db = JSON.parse(JSON.stringify(defaultDB));
-    let usersDB = JSON.parse(JSON.stringify(defaultUsers));
-    let currentLang = 'ru';
-
-    async function loadFromCloud() {
-      const btn = document.getElementById("btn-login-submit");
-      const err = document.getElementById("auth-err");
+    async function syncLoad() {
+      const btn = document.getElementById("btn-login");
       if (btn) {
         btn.disabled = true;
-        btn.textContent = currentLang === 'ru' ? "Синхронизация с облачной БД..." : "Бұлтты ДҚ-мен синхрондау...";
+        btn.textContent = currentLang === "ru" ? "Синхронизация с БД..." : "ДҚ-мен синхрондау...";
       }
       try {
         const res = await fetch(FIREBASE_URL + "?t=" + Date.now());
         if (res.ok) {
-          const data = await res.json();
-          if (data && data.db && data.usersDB) {
-            db = data.db;
-            usersDB = data.usersDB;
+          const remote = await res.json();
+          if (remote && remote.users) {
+            appData.users = remote.users || JSON.parse(JSON.stringify(DEFAULT_USERS));
+            appData.groups = remote.groups || [];
+            appData.disciplines = remote.disciplines || [];
+            appData.teachers = remote.teachers || [];
+            appData.students = remote.students || [];
+            appData.events = remote.events || [];
+            appData.news = remote.news || [];
+            appData.disciplines.forEach(d => {
+              if (!d.columns) d.columns = [];
+              if (!d.grades) d.grades = {};
+            });
+            appData.news.forEach(n => { if (!n.comments) n.comments = []; });
           } else {
-            await saveAll();
+            await syncSave();
           }
         }
       } catch (e) {
-        if (err) err.textContent = "Ошибка сети: не удалось загрузить облачную базу.";
+        document.getElementById("login-err").textContent = "Ошибка соединения с облачной БД.";
       } finally {
         if (btn) {
           btn.disabled = false;
-          btn.textContent = currentLang === 'ru' ? "Войти в систему" : "Жүйеге кіру";
+          btn.textContent = DICT[currentLang].btnLogin;
         }
       }
     }
 
-    async function saveAll() {
+    async function syncSave() {
       try {
         await fetch(FIREBASE_URL, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ db, usersDB })
+          body: JSON.stringify(appData)
         });
       } catch (e) {
-        alert("Ошибка сохранения данных в облако Firebase.");
+        alert("Ошибка сохранения данных в облако Firebase!");
       }
     }
 
-    window.addEventListener("DOMContentLoaded", loadFromCloud);
+    window.addEventListener("DOMContentLoaded", syncLoad);
 
-    async function checkAuth() {
-      const login = document.getElementById("auth-login").value.trim().toLowerCase();
-      const pass = document.getElementById("auth-pass").value.trim();
-      const err = document.getElementById("auth-err");
-      err.textContent = "Проверка доступа...";
-      await loadFromCloud();
-      const found = usersDB.find(u => u.login.toLowerCase() === login && u.pass === pass);
-      if (found) {
-        err.textContent = "";
-        document.getElementById("auth-login").value = "";
-        document.getElementById("auth-pass").value = "";
-        loginAs(found);
-      } else {
-        err.textContent = "Доступ запрещён: неверный логин или пароль.";
+    async function handleLogin() {
+      const login = document.getElementById("in-login").value.trim().toLowerCase();
+      const pass = document.getElementById("in-pass").value.trim();
+      const err = document.getElementById("login-err");
+      if (!login || !pass) { err.textContent = "Введите логин и пароль."; return; }
+      err.textContent = "Проверка данных...";
+      await syncLoad();
+      const user = appData.users.find(u => u.login.toLowerCase() === login && u.pass === pass);
+      if (!user) {
+        err.textContent = "Неверный логин или пароль!";
+        return;
+      }
+      err.textContent = "";
+      document.getElementById("in-login").value = "";
+      document.getElementById("in-pass").value = "";
+      openCabinet(user);
+    }
+
+    function openCabinet(user) {
+      currentUser = user;
+      document.getElementById("view-login").classList.add("hidden");
+      ["view-admin", "view-management", "view-teacher", "view-student"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      document.getElementById("user-pill").style.display = "flex";
+      const rNames = { admin: "Администратор", management: "Администрация", teacher: "Преподаватель", student: "Студент" };
+      document.getElementById("user-info").textContent = `${rNames[user.role]}: ${user.fullname}`;
+
+      if (user.role === "admin") {
+        document.getElementById("view-admin").classList.remove("hidden");
+        renderAdminAll();
+      } else if (user.role === "management") {
+        document.getElementById("view-management").classList.remove("hidden");
+        renderManagementAll();
+      } else if (user.role === "teacher") {
+        document.getElementById("view-teacher").classList.remove("hidden");
+        initTeacherCabinet();
+      } else if (user.role === "student") {
+        document.getElementById("view-student").classList.remove("hidden");
+        initStudentCabinet();
       }
     }
 
-    function loginAs(user) {
-      document.getElementById("login-screen").classList.add("hidden");
-      ["view-teacher", "view-student", "view-management", "view-admin"].forEach(id => document.getElementById(id).classList.add("hidden"));
-      document.getElementById("user-badge").style.display = "flex";
-      const roleNames = { teacher: "Преподаватель", student: "Студент", management: "Администрация", admin: "Администратор" };
-      document.getElementById("role-label").textContent = `${roleNames[user.role]}: ${user.fullname}`;
-      document.getElementById("view-" + user.role).classList.remove("hidden");
-
-      if (user.role === "teacher") {
-        const mySubj = Object.keys(TEACHERS_MAP).find(k => user.fullname.toLowerCase().includes(TEACHERS_MAP[k].split(" ")[0].toLowerCase()));
-        if (mySubj) document.getElementById("subject-select").value = mySubj;
-        renderTeacher();
-      }
-      if (user.role === "admin") { renderUsersTable(); renderAdminStudents(); }
-      if (user.role === "student") renderStudentCabinet(user);
-    }
-
-    function renderStudentCabinet(user) {
-      const container = document.getElementById("st-subjects-container");
-      let foundGrp = "";
-      const cards = [];
-
-      Object.keys(db).forEach(g => {
-        Object.keys(db[g]).forEach(subj => {
-          const block = db[g][subj];
-          const st = (block.students || []).find(s => s.name.trim().toLowerCase() === user.fullname.trim().toLowerCase());
-          if (st) {
-            foundGrp = g;
-            const avg = Math.round(st.scores.reduce((a, b) => a + b, 0) / st.scores.length);
-            const minS = Math.min(...st.scores);
-            const minT = block.topics[st.scores.indexOf(minS)];
-            const statusBadge = minS < 50
-              ? `<span style="background:#fee2e2; color:#991b1b; padding:4px 10px; border-radius:6px; font-size:12px; font-weight:700;">Требуется отработка (${minT}: ${minS})</span>`
-              : `<span style="background:#dcfce7; color:#166534; padding:4px 10px; border-radius:6px; font-size:12px; font-weight:700;">Допущен • Итог: ${avg}</span>`;
-
-            cards.push(`
-              <div style="border:1px solid #cbd5e1; border-radius:14px; padding:18px; background:#f8fafc;">
-                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-                  <div>
-                    <h3 style="font-size:17px; color:#1e3a8a;">Дисциплина: ${subj}</h3>
-                    <div style="font-size:13px; color:#475569;">Преподаватель: <b>${block.teacher || TEACHERS_MAP[subj]}</b> • Посещаемость: <b>${st.att}%</b></div>
-                  </div>
-                  ${statusBadge}
-                </div>
-                <div style="overflow-x:auto;">
-                  <table style="background:#fff; margin-top:6px;">
-                    <thead>
-                      <tr>${block.topics.map(t => `<th>${t}</th>`).join("")}<th>Средний балл</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        ${st.scores.map(sc => `<td class="${sc<50?'heat-red':sc<75?'heat-yellow':'heat-green'}">${sc}</td>`).join("")}
-                        <td><b>${avg}</b></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            `);
-          }
-        });
-      });
-
-      document.getElementById("st-cabinet-name").textContent = foundGrp ? `${user.fullname} (Группа ${foundGrp})` : user.fullname;
-      if (cards.length) {
-        document.getElementById("st-status-box").innerHTML = `<b>Активных дисциплин:</b> ${cards.length} (КМ1, КМ2, КМ3, ПО)`;
-        container.innerHTML = cards.join("");
-      } else {
-        document.getElementById("st-status-box").innerHTML = `<b>Статус:</b> Ожидание оценок`;
-        container.innerHTML = `<p style="color:#64748b; font-size:13px;">Ведомости по вашему ФИО ещё не заполнены преподавателями.</p>`;
-      }
-    }
     function logout() {
-      ["view-teacher", "view-student", "view-management", "view-admin"].forEach(id => document.getElementById(id).classList.add("hidden"));
-      document.getElementById("user-badge").style.display = "none";
-      document.getElementById("login-screen").classList.remove("hidden");
+      currentUser = null;
+      ["view-admin", "view-management", "view-teacher", "view-student"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      document.getElementById("user-pill").style.display = "none";
+      document.getElementById("view-login").classList.remove("hidden");
     }
 
-    function genPassword() {
-      const chars = "abcdefghijkmnpqrstuvwxyz23456789@#";
-      let p = "";
-      for (let i = 0; i < 8; i++) p += chars[Math.floor(Math.random() * chars.length)];
-      document.getElementById("u-pass").value = p;
+    function switchSubTab(prefix, targetId, btnEl) {
+      document.querySelectorAll(`.subtab-${prefix}`).forEach(el => el.classList.add("hidden"));
+      document.getElementById(targetId).classList.remove("hidden");
+      btnEl.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
     }
 
-    async function createUser() {
-      const fullname = document.getElementById("u-fullname").value.trim();
+    function genPass(inputId) {
+      const chars = "abcdefghijkmnpqrstuvwxyz23456789";
+      let res = "";
+      for (let i = 0; i < 8; i++) res += chars[Math.floor(Math.random() * chars.length)];
+      document.getElementById(inputId).value = res;
+    }
+
+    /* --- АДМИНИСТРАТОР: ПОЛЬЗОВАТЕЛИ, ГРУППЫ, ДИСЦИПЛИНЫ, ПРЕПОДАВАТЕЛИ --- */
+    function renderAdminAll() {
+      renderUsersTbl();
+      renderGroupsAndDiscs();
+      renderTeachersTbl("tbl-teachers", true);
+      renderStudentBrowser("shared-st-search-adm");
+      renderEventsEditor("shared-events-editor-adm");
+      renderNewsEditor("shared-news-editor-adm");
+    }
+
+    function renderManagementAll() {
+      renderStudentBrowser("shared-st-search-mgmt");
+      renderTeachersTbl("tbl-teachers-mgmt", false);
+      renderEventsEditor("shared-events-editor-mgmt");
+      renderNewsEditor("shared-news-editor-mgmt");
+    }
+
+    async function addUser() {
+      const fullname = document.getElementById("u-name").value.trim();
       const role = document.getElementById("u-role").value;
       const login = document.getElementById("u-login").value.trim().toLowerCase();
       const pass = document.getElementById("u-pass").value.trim();
-      if (!fullname || !login || !pass) { alert("Заполните ФИО, логин и пароль!"); return; }
-      if (usersDB.some(u => u.login === login)) { alert("Такой логин уже существует!"); return; }
-
-      document.getElementById("u-msg").textContent = "Сохранение в облачную БД...";
-      usersDB.push({ login, pass, role, fullname });
-      await saveAll();
-      renderUsersTable();
-      document.getElementById("u-msg").textContent = `Сохранено в облаке: ${fullname} | Логин: ${login} | Пароль: ${pass}`;
-      document.getElementById("u-fullname").value = "";
+      if (!fullname || !login || !pass) { alert("Заполните все поля!"); return; }
+      if (appData.users.some(u => u.login === login)) { alert("Такой логин уже занят!"); return; }
+      appData.users.push({ login, pass, role, fullname });
+      await syncSave();
+      document.getElementById("u-name").value = "";
       document.getElementById("u-login").value = "";
       document.getElementById("u-pass").value = "";
+      renderUsersTbl();
     }
 
-    async function deleteUser(idx) {
-      if (usersDB[idx].login === "administrator") return;
-      usersDB.splice(idx, 1);
-      await saveAll();
-      renderUsersTable();
+    async function delUser(idx) {
+      if (appData.users[idx].login === "skaipadmin") return;
+      appData.users.splice(idx, 1);
+      await syncSave();
+      renderUsersTbl();
     }
 
-    function renderUsersTable() {
-      const rMap = { teacher: "Преподаватель", student: "Студент", management: "Администрация", admin: "Админ" };
-      let h = `<thead><tr><th style="text-align:left;">ФИО</th><th>Роль</th><th>Логин</th><th>Пароль</th><th></th></tr></thead><tbody>`;
-      usersDB.forEach((u, i) => {
-        h += `<tr><td style="text-align:left; font-weight:600;">${u.fullname}</td><td>${rMap[u.role]}</td><td><b>${u.login}</b></td><td><code>${u.pass}</code></td><td>${u.login !== 'administrator' ? `<button class="btn btn-danger" onclick="deleteUser(${i})">✕</button>` : '—'}</td></tr>`;
+    function renderUsersTbl() {
+      const rMap = { admin: "Админ", management: "Администрация", teacher: "Преподаватель", student: "Студент" };
+      let h = `<thead><tr><th>ФИО</th><th>Роль</th><th>Логин</th><th>Пароль</th><th></th></tr></thead><tbody>`;
+      appData.users.forEach((u, i) => {
+        h += `<tr><td class="left"><b>${u.fullname}</b></td><td>${rMap[u.role]}</td><td>${u.login}</td><td><code>${u.pass}</code></td><td>${u.login !== 'skaipadmin' ? `<button class="btn btn-danger" onclick="delUser(${i})">✕</button>` : '—'}</td></tr>`;
       });
-      document.getElementById("users-table").innerHTML = h + "</tbody>";
+      document.getElementById("tbl-users").innerHTML = h + "</tbody>";
     }
 
-    async function addStudent() {
-      const grp = document.getElementById("adm-grp").value;
-      const subj = document.getElementById("adm-subj").value;
-      const name = document.getElementById("new-name").value.trim();
-      const att = Number(document.getElementById("new-att").value) || 85;
-      const scores = document.getElementById("new-scores").value.split(",").map(x => Number(x.trim()) || 0);
-      while (scores.length < 5) scores.push(70);
+    async function addGroup() {
+      const name = document.getElementById("g-name").value.trim();
+      const spec = document.getElementById("g-spec").value.trim();
       if (!name) return;
-
-      document.getElementById("adm-msg").textContent = "Сохранение в облачную БД...";
-      if (!db[grp][subj].students) db[grp][subj].students = [];
-      db[grp][subj].students.push({ name, att, scores: scores.slice(0, 5) });
-      await saveAll();
-      renderAdminStudents();
-      document.getElementById("new-name").value = "";
-      document.getElementById("adm-msg").textContent = `Студент «${name}» сохранён в ${grp} (${subj})!`;
+      if (appData.groups.some(g => g.name.toLowerCase() === name.toLowerCase())) { alert("Группа уже есть!"); return; }
+      appData.groups.push({ name, spec });
+      await syncSave();
+      document.getElementById("g-name").value = "";
+      document.getElementById("g-spec").value = "";
+      renderGroupsAndDiscs();
     }
 
-    async function deleteStudent(grp, subj, idx) {
-      db[grp][subj].students.splice(idx, 1);
-      await saveAll();
-      renderAdminStudents();
+    async function delGroup(idx) {
+      appData.groups.splice(idx, 1);
+      await syncSave();
+      renderGroupsAndDiscs();
     }
 
-    function renderAdminStudents() {
-      const grp = document.getElementById("adm-grp").value;
-      const subj = document.getElementById("adm-subj").value;
-      const list = (db[grp][subj] && db[grp][subj].students) || [];
-      let h = `<thead><tr><th style="text-align:left;">ФИО студента</th><th>Посещ.</th><th>Оценки</th><th></th></tr></thead><tbody>`;
-      list.forEach((s, i) => {
-        h += `<tr><td style="text-align:left;">${s.name}</td><td>${s.att}%</td><td>${s.scores.join(", ")}</td><td><button class="btn btn-danger" onclick="deleteStudent('${grp}', '${subj}', ${i})">✕</button></td></tr>`;
+    async function addDiscipline() {
+      const grp = document.getElementById("d-grp").value;
+      const name = document.getElementById("d-name").value.trim();
+      const teacher = document.getElementById("d-teacher").value.trim();
+      if (!grp || !name || !teacher) { alert("Выберите группу, укажите предмет и преподавателя!"); return; }
+      appData.disciplines.push({ grp, name, teacher, columns: [], grades: {} });
+      await syncSave();
+      document.getElementById("d-name").value = "";
+      renderGroupsAndDiscs();
+    }
+
+    async function delDiscipline(idx) {
+      appData.disciplines.splice(idx, 1);
+      await syncSave();
+      renderGroupsAndDiscs();
+    }
+
+    function renderGroupsAndDiscs() {
+      const grpOpts = appData.groups.map(g => `<option value="${g.name}">${g.name} (${g.spec})</option>`).join("");
+      document.getElementById("d-grp").innerHTML = grpOpts || `<option value="">Сначала добавьте группу</option>`;
+      document.getElementById("t-curator-grp").innerHTML = `<option value="">Без кураторства</option>` + grpOpts;
+
+      let gh = `<thead><tr><th>Группа</th><th>Специальность</th><th></th></tr></thead><tbody>`;
+      appData.groups.forEach((g, i) => gh += `<tr><td><b>${g.name}</b></td><td class="left">${g.spec}</td><td><button class="btn btn-danger" onclick="delGroup(${i})">✕</button></td></tr>`);
+      document.getElementById("tbl-groups").innerHTML = gh + "</tbody>";
+
+      let dh = `<thead><tr><th>Группа</th><th>Дисциплина</th><th>Преподаватель</th><th></th></tr></thead><tbody>`;
+      appData.disciplines.forEach((d, i) => dh += `<tr><td><b>${d.grp}</b></td><td class="left">${d.name}</td><td class="left">${d.teacher}</td><td><button class="btn btn-danger" onclick="delDiscipline(${i})">✕</button></td></tr>`);
+      document.getElementById("tbl-disciplines").innerHTML = dh + "</tbody>";
+    }
+
+    async function addTeacherInfo() {
+      const fio = document.getElementById("t-fio").value.trim();
+      const birth = document.getElementById("t-birth").value.trim();
+      const pos = document.getElementById("t-pos").value.trim();
+      const curatorGrp = document.getElementById("t-curator-grp").value;
+      if (!fio) { alert("Укажите ФИО преподавателя!"); return; }
+      appData.teachers.push({ fio, birth, pos, curatorGrp });
+      await syncSave();
+      document.getElementById("t-fio").value = "";
+      document.getElementById("t-birth").value = "";
+      document.getElementById("t-pos").value = "";
+      renderTeachersTbl("tbl-teachers", true);
+    }
+
+    async function delTeacherInfo(idx) {
+      appData.teachers.splice(idx, 1);
+      await syncSave();
+      renderTeachersTbl("tbl-teachers", true);
+    }
+
+    function renderTeachersTbl(tblId, canDel) {
+      let h = `<thead><tr><th>ФИО преподавателя</th><th>Год рожд.</th><th>Должность</th><th>Куратор группы</th>${canDel ? '<th></th>' : ''}</tr></thead><tbody>`;
+      appData.teachers.forEach((t, i) => {
+        h += `<tr><td class="left"><b>${t.fio}</b></td><td>${t.birth || '—'}</td><td class="left">${t.pos || '—'}</td><td><b>${t.curatorGrp || 'Нет'}</b></td>${canDel ? `<td><button class="btn btn-danger" onclick="delTeacherInfo(${i})">✕</button></td>` : ''}</tr>`;
       });
-      document.getElementById("adm-students-table").innerHTML = h + "</tbody>";
+      document.getElementById(tblId).innerHTML = h + "</tbody>";
     }
 
-     {
-         async function resetDB() {
-      if (!confirm("Сбросить облачную базу к начальным значениям?")) return;
-      db = JSON.parse(JSON.stringify(defaultDB));
-      usersDB = JSON.parse(JSON.stringify(defaultUsers));
-      await saveAll();
-      renderUsersTable();
-      renderAdminStudents();
-      alert("База пользователей и оценок успешно обновлена!");
+    /* --- АДМИНИСТРАЦИЯ: ПОИСК И ПРОСМОТР СТУДЕНТОВ --- */
+    function renderStudentBrowser(containerId) {
+      const el = document.getElementById(containerId);
+      const grpOpts = `<option value="">-- Выберите группу --</option>` + appData.groups.map(g => `<option value="${g.name}">${g.name}</option>`).join("");
+      el.innerHTML = `
+        <div class="form-row" style="margin-bottom:14px;">
+          <select id="${containerId}-grp" onchange="updateStudentBrowser('${containerId}')" style="width:220px;">${grpOpts}</select>
+          <input id="${containerId}-search" type="text" placeholder="Поиск студента по ФИО..." oninput="updateStudentBrowser('${containerId}')" style="flex:1; min-width:200px;" />
+        </div>
+        <div id="${containerId}-result"></div>
+      `;
     }
 
+    function updateStudentBrowser(containerId) {
+      const grp = document.getElementById(`${containerId}-grp`).value;
+      const q = document.getElementById(`${containerId}-search`).value.trim().toLowerCase();
+      const resEl = document.getElementById(`${containerId}-result`);
+      if (!grp) { resEl.innerHTML = `<p style="color:#64748b; font-size:13px;">Выберите учебную группу из списка выше.</p>`; return; }
 
-    function renderTeacher() {
-      const grp = document.getElementById("group-select").value;
-      const subj = document.getElementById("subject-select").value;
-      const data = db[grp][subj];
-      if (!data || !data.students || !data.students.length) return;
+      const list = appData.students.filter(s => s.grp === grp && (!q || s.fio.toLowerCase().includes(q)));
+      if (!list.length) { resEl.innerHTML = `<p style="color:#64748b; font-size:13px;">Студенты не найдены (куратор группы ещё не внёс список).</p>`; return; }
 
-      const tAvgs = data.topics.map((_, idx) => Math.round(data.students.reduce((a, s) => a + s.scores[idx], 0) / data.students.length));
-      const totalAvg = (tAvgs.reduce((a, b) => a + b, 0) / tAvgs.length).toFixed(1);
-      const minVal = Math.min(...tAvgs);
-      const minTopic = data.topics[tAvgs.indexOf(minVal)];
-      const risk = data.students.filter(s => s.att < 75 || Math.min(...s.scores) < 50);
+      const grpDiscs = appData.disciplines.filter(d => d.grp === grp);
+      let html = `<table><thead><tr><th>ФИО студента</th><th>Год рожд.</th><th>Пропуски</th><th>Активность</th><th>Успеваемость по дисциплинам</th></tr></thead><tbody>`;
+      list.forEach(st => {
+        let gradesSummary = grpDiscs.map(d => {
+          const stGrades = (d.grades && d.grades[st.fio]) || {};
+          const vals = Object.values(stGrades).map(Number).filter(v => !isNaN(v));
+          const avg = vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : "нет оценок";
+          return `<div><b>${d.name}</b> (${d.teacher}): <b>${avg}</b></div>`;
+        }).join("") || "Дисциплины не назначены";
 
-      document.getElementById("kpi-avg").textContent = totalAvg;
-      document.getElementById("kpi-topic").textContent = minTopic;
-      document.getElementById("kpi-tscore").textContent = "Средний балл: " + minVal;
-      document.getElementById("kpi-risk").textContent = risk.length + " чел.";
-      document.getElementById("kpi-att").textContent = Math.round(data.students.reduce((a, s) => a + s.att, 0) / data.students.length) + "%";
-
-      document.getElementById("ai-diag").innerHTML = `
-        <div>• <b>Дисциплина ${subj} (${data.teacher}):</b> наименьший средний балл за <b>«${minTopic}» (${minVal})</b>.</div>
-        <div>• <b>Зона риска (недопуск к РК-2):</b> ${risk.map(s => s.name + " (посещ. " + s.att + "%)").join(", ") || "не выявлено"}.</div>`;
-
-      document.getElementById("topics-bars").innerHTML = data.topics.map((t, i) => {
-        const v = tAvgs[i];
-        const col = v < 60 ? "#e11d48" : v < 75 ? "#f59e0b" : "#2563eb";
-        return `<div class="bar-row"><div class="bar-top"><span>${t}</span><span style="color:${col}">${v}</span></div><div class="bar-track"><div class="bar-fill" style="width:${v}%; background:${col};"></div></div></div>`;
-      }).join("");
-
-      const slices = [
-        { name: "Неделя 2 (Входной срез)", val: Math.min(95, Math.round(Number(totalAvg) + 5)) },
-        { name: "Рубежный контроль 1 (РК-1)", val: Math.min(95, Math.round(Number(totalAvg) + 2)) },
-        { name: "Неделя 6 (Практикум)", val: Math.max(45, Math.round(Number(totalAvg) - 3)) },
-        { name: "Текущий рейтинг (РК-2)", val: Math.round(Number(totalAvg)) }
-      ];
-      document.getElementById("trend-bars").innerHTML = slices.map(s => `<div class="bar-row"><div class="bar-top"><span>${s.name}</span><span>${s.val}</span></div><div class="bar-track"><div class="bar-fill" style="width:${s.val}%; background:#1d4ed8;"></div></div></div>`).join("");
-
-      let tbl = `<thead><tr><th style="text-align:left;">Обучающийся</th><th>Посещ.</th>${data.topics.map(t => `<th>${t}</th>`).join("")}<th>Итог</th></tr></thead><tbody>`;
-      data.students.forEach((st, i) => {
-        const avg = Math.round(st.scores.reduce((a, b) => a + b, 0) / st.scores.length);
-        tbl += `<tr><td class="st-name" onclick="openModal('${grp}', '${subj}', ${i})">${st.name}</td><td style="${st.att<75?'color:#be123c;font-weight:700;':''}">${st.att}%</td>${st.scores.map(sc => `<td class="${sc<50?'heat-red':sc<75?'heat-yellow':'heat-green'}">${sc}</td>`).join("")}<td><b>${avg}</b></td></tr>`;
+        html += `<tr>
+          <td class="left"><b>${st.fio}</b></td>
+          <td>${st.birth || '—'}</td>
+          <td><b>${st.abs || 0} ч.</b></td>
+          <td class="left">${st.act || '—'}</td>
+          <td class="left" style="font-size:12px;">${gradesSummary}</td>
+        </tr>`;
       });
-      document.getElementById("heatmap-table").innerHTML = tbl + "</tbody>";
+      resEl.innerHTML = html + "</tbody></table>";
     }
 
-    function openModal(grp, subj, idx) {
-      const st = db[grp][subj].students[idx];
-      const minS = Math.min(...st.scores);
-      const topic = db[grp][subj].topics[st.scores.indexOf(minS)];
-      document.getElementById("m-name").textContent = st.name;
-      document.getElementById("m-meta").textContent = `Группа ${grp} • ${subj} • Посещаемость: ${st.att}%`;
-      document.getElementById("m-body").innerHTML = `<div style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;"><b>Низкий балл:</b> <span style="color:#be123c; font-weight:700;">${topic} (${minS})</span></div><div style="background:#eff6ff; padding:12px; border-radius:8px; border:1px solid #bfdbfe; font-size:13px;"><b>Рекомендация AI:</b> Назначить отработку задания за ${topic} у преподавателя (${db[grp][subj].teacher}).</div>`;
-      document.getElementById("st-modal").classList.remove("hidden");
+    /* --- ПРЕПОДАВАТЕЛЬ И КУРАТОР --- */
+    function initTeacherCabinet() {
+      const tInfo = appData.teachers.find(t => t.fio.trim().toLowerCase() === currentUser.fullname.trim().toLowerCase());
+      const curBtn = document.getElementById("btn-tab-curator");
+      if (tInfo && tInfo.curatorGrp) {
+        curBtn.classList.remove("hidden");
+        document.getElementById("cur-grp-name").textContent = tInfo.curatorGrp;
+        renderCuratorStudents(tInfo.curatorGrp);
+      } else {
+        curBtn.classList.add("hidden");
+      }
+
+      const grpSel = document.getElementById("tch-grp-sel");
+      grpSel.innerHTML = appData.groups.map(g => `<option value="${g.name}">${g.name} (${g.spec})</option>`).join("") || `<option value="">Нет групп</option>`;
+      onTeacherGroupChange();
+      renderNewsFeed("feed-news-tch");
+      renderEventsFeed("feed-events-tch");
     }
 
-    function quickAsk(q) { document.getElementById("chat-in").value = q; sendChat(); }
-    function sendChat() {
-      const inp = document.getElementById("chat-in");
-      if (!inp.value.trim()) return;
-      const box = document.getElementById("chat-box");
-      box.innerHTML += `<div class="msg-user">${inp.value}</div>`;
-      inp.value = "";
-      const grp = document.getElementById("group-select").value;
-      const subj = document.getElementById("subject-select").value;
-      const data = db[grp][subj];
-      const tAvgs = data.topics.map((_, idx) => Math.round(data.students.reduce((a, s) => a + s.scores[idx], 0) / data.students.length));
-      const minV = Math.min(...tAvgs);
-      const hardT = data.topics[tAvgs.indexOf(minV)];
-      const risk = data.students.filter(s => s.att < 75 || Math.min(...s.scores) < 50).map(s => s.name);
-      box.innerHTML += `<div class="msg-ai">По дисциплине <b>${subj}</b> (гр. <b>${grp}</b>) самый низкий средний балл за <b>«${hardT}» (${minV})</b>. В зоне риска: <b>${risk.join(", ") || "нет"}</b>.</div>`;
-      box.scrollTop = box.scrollHeight;
+    function onTeacherGroupChange() {
+      const grp = document.getElementById("tch-grp-sel").value;
+      const discSel = document.getElementById("tch-disc-sel");
+      const list = appData.disciplines.map((d, idx) => ({ ...d, idx })).filter(d => d.grp === grp);
+      discSel.innerHTML = list.map(d => `<option value="${d.idx}">${d.name} (${d.teacher})</option>`).join("") || `<option value="">Нет дисциплин для этой группы</option>`;
+      renderGradebook();
     }
 
-    function downloadCSV() {
-      const csv = "ФИО;Посещаемость;10.дек;11.дек;12.дек;13.дек;14.дек\nТришина Дарья;94;88;82;75;45;60\nЖаломская Виктория;95;95;94;91;89;92\nКоновалюк София;88;88;88;76;64;89";
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }));
-      a.download = "vedomost_SKAiP.csv";
-      a.click();
+    async function addGradeColumn() {
+      const dIdx = document.getElementById("tch-disc-sel").value;
+      if (dIdx === "") { alert("Сначала выберите дисциплину!"); return; }
+      const dateStr = prompt("Введите дату занятия (например, 24.12):", "24.12");
+      if (!dateStr || !dateStr.trim()) return;
+      const topicStr = prompt("Введите тему занятия (необязательно, можно оставить пустым):", "");
+      appData.disciplines[dIdx].columns.push({ date: dateStr.trim(), topic: topicStr ? topicStr.trim() : "" });
+      await syncSave();
+      renderGradebook();
     }
 
-    function uploadCSV(e) {
-      const f = e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = async function(ev) {
-        const lines = ev.target.result.split("\n").map(l => l.trim()).filter(Boolean);
-        if (lines.length < 2) return;
-        const grp = document.getElementById("group-select").value;
-        const subj = document.getElementById("subject-select").value;
-        const header = lines[0].split(/[;,]/).map(h => h.trim());
-        const hasAtt = header.length >= 7;
+    async function setStudentGrade(dIdx, stFio, colIdx) {
+      const disc = appData.disciplines[dIdx];
+      if (!disc.grades) disc.grades = {};
+      if (!disc.grades[stFio]) disc.grades[stFio] = {};
+      const curVal = disc.grades[stFio][colIdx] !== undefined ? disc.grades[stFio][colIdx] : "";
+      const input = prompt(`Студент: ${stFio}\nДата: ${disc.columns[colIdx].date}\nВведите оценку (от 0 до 100, либо очистите для удаления):`, curVal);
+      if (input === null) return;
+      if (input.trim() === "") {
+        delete disc.grades[stFio][colIdx];
+      } else {
+        const num = Number(input.trim());
+        if (isNaN(num) || num < 0 || num > 100) { alert("Оценка должна быть числом от 0 до 100!"); return; }
+        disc.grades[stFio][colIdx] = num;
+      }
+      await syncSave();
+      renderGradebook();
+    }
 
-        if (hasAtt) db[grp][subj].topics = header.slice(2, 7);
-        else if (header.length >= 6) db[grp][subj].topics = header.slice(1, 6);
+    function renderGradebook() {
+      const grp = document.getElementById("tch-grp-sel").value;
+      const dIdx = document.getElementById("tch-disc-sel").value;
+      const tbl = document.getElementById("tbl-gradebook");
+      if (!grp || dIdx === "") { tbl.innerHTML = `<tr><td style="padding:16px; color:#64748b;">Выберите группу и дисциплину.</td></tr>`; return; }
 
-        const list = [];
-        for (let i = 1; i < lines.length; i++) {
-          const c = lines[i].split(/[;,]/).map(x => x.trim());
-          if (hasAtt && c.length >= 7) {
-            list.push({ name: c[0], att: Number(c[1]) || 85, scores: [Number(c[2])||0, Number(c[3])||0, Number(c[4])||0, Number(c[5])||0, Number(c[6])||0] });
-          } else if (!hasAtt && c.length >= 6) {
-            const oldSt = (db[grp][subj].students || []).find(s => s.name.toLowerCase() === c[0].toLowerCase());
-            list.push({ name: c[0], att: oldSt ? oldSt.att : 85, scores: [Number(c[1])||0, Number(c[2])||0, Number(c[3])||0, Number(c[4])||0, Number(c[5])||0] });
+      const disc = appData.disciplines[dIdx];
+      const sts = appData.students.filter(s => s.grp === grp);
+      if (!sts.length) {
+        tbl.innerHTML = `<tr><td style="padding:16px; color:#64748b;">В группе ${grp} пока нет студентов. Куратор группы должен внести список студентов.</td></tr>`;
+        return;
+      }
+
+      let h = `<thead><tr><th class="left">ФИО студента</th>`;
+      disc.columns.forEach(c => {
+        h += `<th><div>${c.date}</div>${c.topic ? `<div style="font-size:11px; font-weight:400; color:#1e40af;">${c.topic}</div>` : ''}</th>`;
+      });
+      h += `<th>Средний балл</th></tr></thead><tbody>`;
+
+      sts.forEach(st => {
+        const gObj = (disc.grades && disc.grades[st.fio]) || {};
+        let sum = 0, cnt = 0;
+        h += `<tr><td class="left"><b>${st.fio}</b></td>`;
+        disc.columns.forEach((_, cIdx) => {
+          const val = gObj[cIdx];
+          let cls = "";
+          if (val !== undefined) {
+            sum += Number(val); cnt++;
+            cls = val >= 75 ? "score-good" : val >= 50 ? "score-mid" : "score-low";
           }
-        }
-        if (list.length) {
-          db[grp][subj].students = list;
-          await saveAll();
-          renderTeacher();
-          alert(`Ведомость по дисциплине ${subj} загружена и сохранена в облаке!`);
-        }
-      };
-      r.readAsText(f);
+          h += `<td class="${cls}" style="cursor:pointer;" title="Нажмите, чтобы поставить оценку" onclick="setStudentGrade(${dIdx}, '${st.fio.replace(/'/g, "\\'")}', ${cIdx})">${val !== undefined ? val : '—'}</td>`;
+        });
+        const avg = cnt ? (sum / cnt).toFixed(1) : "—";
+        h += `<td><b>${avg}</b></td></tr>`;
+      });
+      tbl.innerHTML = h + "</tbody>";
     }
 
-    function setLang(l) {
-      currentLang = l;
-      document.getElementById("btn-ru").className = l === "ru" ? "lang-btn active" : "lang-btn";
-      document.getElementById("btn-kz").className = l === "kz" ? "lang-btn active" : "lang-btn";
-      document.getElementById("college-sub").textContent = l === "ru" ? "КГКП «Сарыкольский колледж агробизнеса и права»" : "КМҚК «Сарыкөл агробизнес және құқық колледжі»";
-      document.getElementById("login-title").textContent = l === "ru" ? "Авторизация в BilimPulse AI" : "BilimPulse AI жүйесіне кіру";
-      document.getElementById("btn-login-submit").textContent = l === "ru" ? "Войти в систему" : "Жүйеге кіру";
-      document.getElementById("btn-logout").textContent = l === "ru" ? "Выйти" : "Шығу";
+    async function curatorAddStudent() {
+      const tInfo = appData.teachers.find(t => t.fio.trim().toLowerCase() === currentUser.fullname.trim().toLowerCase());
+      if (!tInfo || !tInfo.curatorGrp) return;
+      const fio = document.getElementById("st-fio").value.trim();
+      const birth = document.getElementById("st-birth").value.trim();
+      const abs = Number(document.getElementById("st-abs").value) || 0;
+      const act = document.getElementById("st-act").value.trim();
+      if (!fio) { alert("Введите ФИО студента!"); return; }
+
+      appData.students.push({ grp: tInfo.curatorGrp, fio, birth, abs, act });
+      await syncSave();
+      document.getElementById("st-fio").value = "";
+      document.getElementById("st-birth").value = "";
+      document.getElementById("st-abs").value = "0";
+      document.getElementById("st-act").value = "";
+      renderCuratorStudents(tInfo.curatorGrp);
+    }
+
+    async function curatorDelStudent(globalIdx, grp) {
+      appData.students.splice(globalIdx, 1);
+      await syncSave();
+      renderCuratorStudents(grp);
+    }
+
+    function renderCuratorStudents(grp) {
+      let h = `<thead><tr><th>ФИО студента</th><th>Год рождения</th><th>Пропуски (ч.)</th><th>Активность</th><th></th></tr></thead><tbody>`;
+      appData.students.forEach((s, idx) => {
+        if (s.grp === grp) {
+          h += `<tr><td class="left"><b>${s.fio}</b></td><td>${s.birth || '—'}</td><td>${s.abs || 0}</td><td class="left">${s.act || '—'}</td><td><button class="btn btn-danger" onclick="curatorDelStudent(${idx}, '${grp}')">✕</button></td></tr>`;
+        }
+      });
+      document.getElementById("tbl-curator-students").innerHTML = h + "</tbody>";
+    }
+
+    function initStudentCabinet() {
+      const stRecord = appData.students.find(s => s.fio.trim().toLowerCase() === currentUser.fullname.trim().toLowerCase());
+      const box = document.getElementById("stu-tables-container");
+      if (!stRecord) {
+        box.innerHTML = `<p style="color:#64748b;">Ваше ФИО ещё не внесено куратором группы в базу колледжа.</p>`;
+      } else {
+        const myDiscs = appData.disciplines.filter(d => d.grp === stRecord.grp);
+        if (!myDiscs.length) {
+          box.innerHTML = `<p style="color:#64748b;">Для вашей группы (${stRecord.grp}) ещё не добавлены дисциплины.</p>`;
+        } else {
+          box.innerHTML = myDiscs.map(d => {
+            const gObj = (d.grades && d.grades[stRecord.fio]) || {};
+            let sum = 0, cnt = 0;
+            let ths = d.columns.map(c => `<th><div>${c.date}</div>${c.topic ? `<div style="font-size:11px; font-weight:400; color:#1e40af;">${c.topic}</div>` : ''}</th>`).join("");
+            let tds = d.columns.map((_, i) => {
+              const v = gObj[i];
+              let cls = "";
+              if (v !== undefined) {
+                sum += Number(v); cnt++;
+                cls = v >= 75 ? "score-good" : v >= 50 ? "score-mid" : "score-low";
+              }
+              return `<td class="${cls}">${v !== undefined ? v : '—'}</td>`;
+            }).join("");
+            const avg = cnt ? (sum / cnt).toFixed(1) : "—";
+
+            return `
+              <div style="border:1px solid #cbd5e1; border-radius:12px; padding:16px; background:#f8fafc;">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                  <div>
+                    <h3 style="font-size:17px; color:#0f294a;">Дисциплина: ${d.name}</h3>
+                    <div style="font-size:13px; color:#475569;">Преподаватель: <b>${d.teacher}</b> • Группа: <b>${stRecord.grp}</b></div>
+                  </div>
+                  <span style="background:#dbeafe; color:#1e40af; padding:5px 12px; border-radius:8px; font-weight:700; font-size:13px;">Средний балл: ${avg}</span>
+                </div>
+                <div style="overflow-x:auto;">
+                  <table>
+                    <thead><tr>${ths || '<th>Занятия ещё не добавлены</th>'}<th>Итог</th></tr></thead>
+                    <tbody><tr>${tds || '<td>—</td>'}<td><b>${avg}</b></td></tr></tbody>
+                  </table>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+      renderNewsFeed("feed-news-stu");
+      renderEventsFeed("feed-events-stu");
+    }
+    function renderEventsEditor(containerId) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = `
+        <h2 class="section-title">База данных мероприятий и событий колледжа</h2>
+        <p class="section-desc">Добавляйте будущие или прошедшие события, вносите победителей и призёров и публикуйте для всех.</p>
+        <div class="form-col" style="background:#f8fafc; padding:16px; border-radius:12px; border:1px solid #cbd5e1; margin-bottom:20px;">
+          <div class="form-row">
+            <input id="${containerId}-date" type="date" style="width:170px;" />
+            <select id="${containerId}-status" style="width:210px;">
+              <option value="future">Предстоящее событие</option>
+              <option value="past">Прошедшее событие</option>
+            </select>
+            <input id="${containerId}-title" type="text" placeholder="Название мероприятия" style="flex:1; min-width:220px;" />
+          </div>
+          <textarea id="${containerId}-desc" rows="2" placeholder="Описание мероприятия (необязательно)"></textarea>
+          <input id="${containerId}-winners" type="text" placeholder="Победители и призёры (можно вписать позже после проведения)" />
+          <button type="button" class="btn btn-primary" onclick="saveNewEvent('${containerId}')">+ Сохранить и опубликовать событие</button>
+        </div>
+        <div id="${containerId}-list"></div>
+      `;
+      updateEventsEditorList(containerId);
+    }
+
+    async function saveNewEvent(containerId) {
+      const date = document.getElementById(`${containerId}-date`).value;
+      const status = document.getElementById(`${containerId}-status`).value;
+      const title = document.getElementById(`${containerId}-title`).value.trim();
+      const desc = document.getElementById(`${containerId}-desc`).value.trim();
+      const winners = document.getElementById(`${containerId}-winners`).value.trim();
+      if (!date || !title) { alert("Укажите дату и название события!"); return; }
+
+      appData.events.unshift({ id: Date.now(), date, status, title, desc, winners, published: true });
+      await syncSave();
+      renderEventsEditor(containerId);
+    }
+
+    async function editEventWinners(idx, containerId) {
+      const ev = appData.events[idx];
+      const w = prompt("Введите или обновите список победителей и призёров:", ev.winners || "");
+      if (w === null) return;
+      ev.winners = w.trim();
+      ev.status = "past";
+      await syncSave();
+      updateEventsEditorList(containerId);
+    }
+
+    async function toggleEventPub(idx, containerId) {
+      appData.events[idx].published = !appData.events[idx].published;
+      await syncSave();
+      updateEventsEditorList(containerId);
+    }
+
+    async function delEvent(idx, containerId) {
+      appData.events.splice(idx, 1);
+      await syncSave();
+      updateEventsEditorList(containerId);
+    }
+
+    function updateEventsEditorList(containerId) {
+      const listEl = document.getElementById(`${containerId}-list`);
+      if (!appData.events.length) { listEl.innerHTML = `<p style="color:#64748b;">Мероприятий пока нет.</p>`; return; }
+      listEl.innerHTML = appData.events.map((ev, i) => `
+        <div class="news-card">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span class="${ev.status === 'future' ? 'badge-future' : 'badge-past'}">${ev.status === 'future' ? 'Намечается' : 'Прошедшее'} • ${ev.date}</span>
+              <h3 style="font-size:16px; color:#0f294a; margin-top:6px;">${ev.title}</h3>
+            </div>
+            <div class="form-row">
+              <button type="button" class="btn" onclick="editEventWinners(${i}, '${containerId}')">🏆 Победители</button>
+              <button type="button" class="btn ${ev.published ? 'btn-success' : ''}" onclick="toggleEventPub(${i}, '${containerId}')">${ev.published ? 'Опубликовано' : 'Скрыто'}</button>
+              <button type="button" class="btn btn-danger" onclick="delEvent(${i}, '${containerId}')">✕</button>
+            </div>
+          </div>
+          ${ev.desc ? `<p style="font-size:13px; color:#334155; margin-top:8px;">${ev.desc}</p>` : ''}
+          ${ev.winners ? `<div class="winner-box"><b>Победители и призёры:</b> ${ev.winners}</div>` : ''}
+        </div>
+      `).join("");
+    }
+
+    function renderEventsFeed(containerId) {
+      const el = document.getElementById(containerId);
+      const pub = appData.events.filter(e => e.published);
+      if (!pub.length) { el.innerHTML = `<p style="color:#64748b;">Опубликованных мероприятий пока нет.</p>`; return; }
+      el.innerHTML = pub.map(ev => `
+        <div class="news-card">
+          <span class="${ev.status === 'future' ? 'badge-future' : 'badge-past'}">${ev.status === 'future' ? 'Предстоящее событие' : 'Прошедшее событие'} • ${ev.date}</span>
+          <h3 style="font-size:17px; color:#0f294a; margin-top:6px;">${ev.title}</h3>
+          ${ev.desc ? `<p style="font-size:13px; color:#334155; margin-top:8px;">${ev.desc}</p>` : ''}
+          ${ev.winners ? `<div class="winner-box"><b>🏆 Победители и призёры:</b> ${ev.winners}</div>` : ''}
+        </div>
+      `).join("");
+    }
+
+    let tempBase64Photo = "";
+    function renderNewsEditor(containerId) {
+      tempBase64Photo = "";
+      const el = document.getElementById(containerId);
+      el.innerHTML = `
+        <h2 class="section-title">Управление новостями колледжа</h2>
+        <p class="section-desc">Создавайте новости, прикрепляйте фото с компьютера или по ссылке и публикуйте на платформе.</p>
+        <div class="form-col" style="background:#f8fafc; padding:16px; border-radius:12px; border:1px solid #cbd5e1; margin-bottom:20px;">
+          <input id="${containerId}-title" type="text" placeholder="Заголовок новости" />
+          <textarea id="${containerId}-text" rows="3" placeholder="Текст новости..."></textarea>
+          <div class="form-row">
+            <label class="btn" style="cursor:pointer;">
+              📁 Загрузить фото с ПК
+              <input type="file" accept="image/*" class="hidden" onchange="compressNewsPhoto(event, '${containerId}')" />
+            </label>
+            <input id="${containerId}-img-url" type="text" placeholder="Или вставьте прямую ссылку на фото (https://...)" style="flex:1; min-width:220px;" />
+          </div>
+          <div id="${containerId}-preview" style="font-size:12px; color:#15803d; font-weight:600;"></div>
+          <button type="button" class="btn btn-primary" onclick="publishNews('${containerId}')">+ Опубликовать новость</button>
+        </div>
+        <div id="${containerId}-list"></div>
+      `;
+      updateNewsEditorList(containerId);
+    }
+
+    function compressNewsPhoto(e, containerId) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxW = 700;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          tempBase64Photo = canvas.toDataURL("image/jpeg", 0.72);
+          document.getElementById(`${containerId}-preview`).textContent = `Фото «${file.name}» готово к публикации!`;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function publishNews(containerId) {
+      const title = document.getElementById(`${containerId}-title`).value.trim();
+      const text = document.getElementById(`${containerId}-text`).value.trim();
+      const urlVal = document.getElementById(`${containerId}-img-url`).value.trim();
+      if (!title || !text) { alert("Введите заголовок и текст новости!"); return; }
+
+      const finalImg = tempBase64Photo || urlVal;
+      const today = new Date().toLocaleDateString("ru-RU");
+      appData.news.unshift({ id: Date.now(), date: today, title, text, img: finalImg, published: true, comments: [] });
+      tempBase64Photo = "";
+      await syncSave();
+      renderNewsEditor(containerId);
+    }
+
+    async function editNewsText(idx, containerId) {
+      const n = appData.news[idx];
+      const newTitle = prompt("Редактировать заголовок:", n.title);
+      if (newTitle === null) return;
+      const newText = prompt("Редактировать текст новости:", n.text);
+      if (newText === null) return;
+      n.title = newTitle.trim() || n.title;
+      n.text = newText.trim() || n.text;
+      await syncSave();
+      updateNewsEditorList(containerId);
+    }
+
+    async function delNews(idx, containerId) {
+      appData.news.splice(idx, 1);
+      await syncSave();
+      updateNewsEditorList(containerId);
+    }
+
+    function updateNewsEditorList(containerId) {
+      const listEl = document.getElementById(`${containerId}-list`);
+      if (!appData.news.length) { listEl.innerHTML = `<p style="color:#64748b;">Новостей пока нет.</p>`; return; }
+      listEl.innerHTML = appData.news.map((n, i) => `
+        <div class="news-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div><span style="font-size:12px; color:#64748b;">${n.date}</span><h3 style="font-size:17px; color:#0f294a;">${n.title}</h3></div>
+            <div class="form-row">
+              <button type="button" class="btn" onclick="editNewsText(${i}, '${containerId}')">✎ Редактировать</button>
+              <button type="button" class="btn btn-danger" onclick="delNews(${i}, '${containerId}')">✕</button>
+            </div>
+          </div>
+          ${n.img ? `<img src="${n.img}" class="news-img" alt="Фото новости" />` : ''}
+          <p style="font-size:14px; color:#1e293b; margin-top:8px; white-space:pre-line;">${n.text}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderNewsFeed(containerId) {
+      const el = document.getElementById(containerId);
+      const pub = appData.news.filter(n => n.published);
+      if (!pub.length) { el.innerHTML = `<p style="color:#64748b;">Опубликованных новостей пока нет.</p>`; return; }
+      el.innerHTML = pub.map(n => {
+        const realIdx = appData.news.findIndex(item => item.id === n.id);
+        const commList = n.comments || [];
+        const commHtml = commList.map(c => `<div class="comment-item"><b>${c.author}:</b> ${c.text}</div>`).join("");
+        return `
+          <div class="news-card">
+            <span style="font-size:12px; color:#64748b;">${n.date}</span>
+            <h3 style="font-size:18px; color:#0f294a; margin:4px 0;">${n.title}</h3>
+            ${n.img ? `<img src="${n.img}" class="news-img" alt="Фото новости" />` : ''}
+            <p style="font-size:14px; color:#1e293b; margin-top:8px; white-space:pre-line;">${n.text}</p>
+            <div class="comment-box">
+              <div style="font-size:12px; font-weight:700; color:#0f294a; margin-bottom:8px;">Комментарии (${commList.length}):</div>
+              ${commHtml}
+              <div class="form-row" style="margin-top:8px;">
+                <input id="comm-in-${containerId}-${realIdx}" type="text" placeholder="Написать комментарий..." style="flex:1;" onkeydown="if(event.key==='Enter') postComment(${realIdx}, '${containerId}')" />
+                <button type="button" class="btn btn-primary" onclick="postComment(${realIdx}, '${containerId}')">Отправить</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function postComment(newsIdx, containerId) {
+      const inp = document.getElementById(`comm-in-${containerId}-${newsIdx}`);
+      const txt = inp.value.trim();
+      if (!txt) return;
+      if (!appData.news[newsIdx].comments) appData.news[newsIdx].comments = [];
+      appData.news[newsIdx].comments.push({ author: currentUser.fullname, text: txt });
+      inp.value = "";
+      await syncSave();
+      renderNewsFeed(containerId);
     }
   </script>
 </body>
 </html>
+
