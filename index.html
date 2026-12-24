@@ -283,7 +283,13 @@
             <select id="tch-disc-sel" onchange="renderGradebook()"></select>
           </div>
           <div style="display:flex; align-items:flex-end;">
-            <button type="button" class="btn btn-primary" onclick="addGradeColumn()">+ Добавить дату / тему</button>
+                        <button type="button" class="btn btn-primary" onclick="addGradeColumn()">+ Добавить дату / тему</button>
+            <button type="button" class="btn" onclick="downloadExcelTemplate()">⬇ Шаблон для Excel</button>
+            <label class="btn btn-success" style="cursor:pointer;">
+              ⬆ Загрузить из Excel (CSV)
+              <input type="file" accept=".csv" class="hidden" onchange="uploadExcelCSV(event)" />
+            </label>
+
           </div>
         </div>
         <div style="overflow-x:auto;">
@@ -733,7 +739,83 @@
     }
 
 
-    async function addGradeColumn() {
+    
+        function downloadExcelTemplate() {
+      const grp = document.getElementById("tch-grp-sel").value;
+      const dIdx = document.getElementById("tch-disc-sel").value;
+      if (!grp || dIdx === "") { alert("Сначала выберите группу и дисциплину!"); return; }
+
+      const disc = appData.disciplines[dIdx];
+      const sts = appData.students.filter(s => s.grp === grp);
+      const cols = disc.columns.length ? disc.columns : [{ date: "10.12", topic: "" }, { date: "11.12", topic: "" }, { date: "12.12", topic: "" }];
+
+      const header = ["ФИО студента", ...cols.map(c => c.topic ? `${c.date} (${c.topic})` : c.date)].join(";");
+      const rows = sts.length
+        ? sts.map(st => {
+            const gObj = (disc.grades && disc.grades[st.fio]) || {};
+            const vals = cols.map((_, i) => gObj[i] !== undefined ? gObj[i] : "");
+            return [st.fio, ...vals].join(";");
+          })
+        : ["Иванов Иван;85;90;78"];
+
+      const csvContent = "\uFEFF" + [header, ...rows].join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csvContent], { type: "text/csv;charset=utf-8;" }));
+      a.download = `Vedomost_${grp}_${disc.name}.csv`;
+      a.click();
+    }
+
+    function uploadExcelCSV(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const grp = document.getElementById("tch-grp-sel").value;
+      const dIdx = document.getElementById("tch-disc-sel").value;
+      if (!grp || dIdx === "") { alert("Сначала выберите группу и дисциплину!"); e.target.value = ""; return; }
+
+      const reader = new FileReader();
+      reader.onload = async function(ev) {
+        const lines = ev.target.result.split("\n").map(l => l.trim()).filter(Boolean);
+        if (lines.length < 2) { alert("Файл пустой или в нём нет оценок!"); return; }
+
+        const disc = appData.disciplines[dIdx];
+        const headerParts = lines[0].split(/[;,]/).map(h => h.trim());
+        if (headerParts.length < 2) { alert("Неверный формат таблицы!"); return; }
+
+        disc.columns = headerParts.slice(1).map(h => {
+          const match = h.match(/^(.+?)\s*\((.+)\)$/);
+          return match ? { date: match[1].trim(), topic: match[2].trim() } : { date: h, topic: "" };
+        });
+
+        if (!disc.grades) disc.grades = {};
+        for (let i = 1; i < lines.length; i++) {
+          const cells = lines[i].split(/[;,]/).map(c => c.trim());
+          const stFio = cells[0];
+          if (!stFio) continue;
+
+          if (!appData.students.some(s => s.grp === grp && s.fio.toLowerCase() === stFio.toLowerCase())) {
+            appData.students.push({ grp, fio: stFio, birth: "", abs: 0, act: "" });
+          }
+
+          const exactSt = appData.students.find(s => s.grp === grp && s.fio.toLowerCase() === stFio.toLowerCase());
+          const targetFio = exactSt ? exactSt.fio : stFio;
+          disc.grades[targetFio] = {};
+
+          for (let cIdx = 0; cIdx < disc.columns.length; cIdx++) {
+            const rawVal = cells[cIdx + 1];
+            if (rawVal !== undefined && rawVal !== "" && !isNaN(Number(rawVal))) {
+              disc.grades[targetFio][cIdx] = Number(rawVal);
+            }
+          }
+        }
+
+        await syncSave();
+        renderGradebook();
+        e.target.value = "";
+        alert("Ведомость из Excel успешно загружена и сохранена в облаке!");
+      };
+      reader.readAsText(file);
+    }
+async function addGradeColumn() {
       const dIdx = document.getElementById("tch-disc-sel").value;
       if (dIdx === "") { alert("Сначала выберите дисциплину!"); return; }
       const dateStr = prompt("Введите дату занятия (например, 24.12):", "24.12");
