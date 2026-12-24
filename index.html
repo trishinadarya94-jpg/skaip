@@ -273,6 +273,79 @@
       <!-- Журнал оценок -->
       <div id="tch-grades" class="subtab-tch card">
         <h2 class="section-title">Журнал успеваемости по дисциплинам</h2>
+                <div class="form-row" style="margin-bottom: 14px;">
+          <div style="flex:1; min-width:200px;">
+            <label class="lbl">Выберите группу</label>
+            <select id="tch-grp-sel" onchange="onTeacherGroupChange()"></select>
+          </div>
+          <div style="flex:1; min-width:200px;">
+            <label class="lbl">Выберите дисциплину</label>
+            <select id="tch-disc-sel" onchange="renderGradebook()"></select>
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button type="button" class="btn btn-primary" onclick="addGradeColumn()">+ Добавить дату / тему</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table id="tbl-gradebook"></table>
+        </div>
+      </div>
+
+      <!-- Вкладка куратора -->
+      <div id="tch-curator" class="subtab-tch card hidden">
+        <h2 class="section-title">Управление курируемой группой (<span id="cur-grp-name"></span>)</h2>
+        <p class="section-desc">Внесите данные студентов вашей группы (ФИО, год рождения, пропуски и активность).</p>
+        <div class="form-row" style="margin-bottom:14px;">
+          <input id="st-fio" type="text" placeholder="ФИО студента" style="flex:2; min-width:180px;" />
+          <input id="st-birth" type="text" placeholder="Год рождения (напр. 2007)" style="width:140px;" />
+          <input id="st-abs" type="number" placeholder="Пропуски (ч.)" value="0" style="width:120px;" />
+          <input id="st-act" type="text" placeholder="Активность (напр. Олимпиады, спорт)" style="flex:2; min-width:180px;" />
+          <button type="button" class="btn btn-primary" onclick="curatorAddStudent()">+ Добавить студента</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table id="tbl-curator-students"></table>
+        </div>
+      </div>
+
+      <!-- Новости (только просмотр + комментарии) -->
+      <div id="tch-news" class="subtab-tch card hidden">
+        <h2 class="section-title">Новости колледжа</h2>
+        <div id="feed-news-tch"></div>
+      </div>
+
+      <!-- События (только просмотр) -->
+      <div id="tch-events" class="subtab-tch card hidden">
+        <h2 class="section-title">Мероприятия и события колледжа</h2>
+        <div id="feed-events-tch"></div>
+      </div>
+    </section>
+
+    <!-- 5. КАБИНЕТ СТУДЕНТА -->
+    <section id="view-student" class="hidden">
+      <div class="nav-tabs">
+        <button type="button" class="tab-btn active" onclick="switchSubTab('stu', 'stu-grades', this)">1. Мои оценки</button>
+        <button type="button" class="tab-btn" onclick="switchSubTab('stu', 'stu-news', this)">2. Новости</button>
+        <button type="button" class="tab-btn" onclick="switchSubTab('stu', 'stu-events', this)">3. События</button>
+      </div>
+
+      <div id="stu-grades" class="subtab-stu card">
+        <h2 class="section-title">Мои оценки по дисциплинам</h2>
+        <p class="section-desc">Успеваемость по всем предметам с указанием преподавателя, дат и тем занятий.</p>
+        <div id="stu-tables-container" style="display:flex; flex-direction:column; gap:18px;"></div>
+      </div>
+
+      <div id="stu-news" class="subtab-stu card hidden">
+        <h2 class="section-title">Новости Сарыкольского колледжа Агробизнеса и Права</h2>
+        <div id="feed-news-stu"></div>
+      </div>
+
+      <div id="stu-events" class="subtab-stu card hidden">
+        <h2 class="section-title">Предстоящие и прошедшие события колледжа</h2>
+        <div id="feed-events-stu"></div>
+      </div>
+    </section>
+  </main>
+
   <script>
     const FIREBASE_URL = "https://skaip-723c0-default-rtdb." + "asia-southeast1.firebasedatabase.app/skaip_platform_v4.json";
 
