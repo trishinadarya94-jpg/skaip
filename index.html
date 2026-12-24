@@ -689,8 +689,9 @@
     }
 
     /* --- ПРЕПОДАВАТЕЛЬ И КУРАТОР --- */
-    function initTeacherCabinet() {
-      const tInfo = appData.teachers.find(t => t.fio.trim().toLowerCase() === currentUser.fullname.trim().toLowerCase());
+         function initTeacherCabinet() {
+          const myFio = currentUser.fullname.trim().toLowerCase();
+      const tInfo = appData.teachers.find(t => t.fio.trim().toLowerCase() === myFio);
       const curBtn = document.getElementById("btn-tab-curator");
       if (tInfo && tInfo.curatorGrp) {
         curBtn.classList.remove("hidden");
@@ -700,8 +701,19 @@
         curBtn.classList.add("hidden");
       }
 
+      const myDiscs = appData.disciplines.filter(d => d.teacher.trim().toLowerCase() === myFio);
+      const myGroupNames = [...new Set(myDiscs.map(d => d.grp))];
+
       const grpSel = document.getElementById("tch-grp-sel");
-      grpSel.innerHTML = appData.groups.map(g => `<option value="${g.name}">${g.name} (${g.spec})</option>`).join("") || `<option value="">Нет групп</option>`;
+      if (myGroupNames.length) {
+        grpSel.innerHTML = myGroupNames.map(gName => {
+          const gObj = appData.groups.find(g => g.name === gName);
+          return `<option value="${gName}">${gName}${gObj && gObj.spec ? ' (' + gObj.spec + ')' : ''}</option>`;
+        }).join("");
+      } else {
+        grpSel.innerHTML = `<option value="">За вами не закреплены группы</option>`;
+      }
+
       onTeacherGroupChange();
       renderNewsFeed("feed-news-tch");
       renderEventsFeed("feed-events-tch");
@@ -709,11 +721,17 @@
 
     function onTeacherGroupChange() {
       const grp = document.getElementById("tch-grp-sel").value;
+      const myFio = currentUser.fullname.trim().toLowerCase();
       const discSel = document.getElementById("tch-disc-sel");
-      const list = appData.disciplines.map((d, idx) => ({ ...d, idx })).filter(d => d.grp === grp);
-      discSel.innerHTML = list.map(d => `<option value="${d.idx}">${d.name} (${d.teacher})</option>`).join("") || `<option value="">Нет дисциплин для этой группы</option>`;
+
+      const list = appData.disciplines
+        .map((d, idx) => ({ ...d, idx }))
+        .filter(d => d.grp === grp && d.teacher.trim().toLowerCase() === myFio);
+
+      discSel.innerHTML = list.map(d => `<option value="${d.idx}">${d.name}</option>`).join("") || `<option value="">Нет ваших дисциплин</option>`;
       renderGradebook();
     }
+
 
     async function addGradeColumn() {
       const dIdx = document.getElementById("tch-disc-sel").value;
@@ -725,7 +743,25 @@
       await syncSave();
       renderGradebook();
     }
-
+    async function deleteGradeColumn(dIdx, colIdx) {
+      const disc = appData.disciplines[dIdx];
+      if (!confirm(`Удалить столбец «${disc.columns[colIdx].date}»?`)) return;
+      disc.columns.splice(colIdx, 1);
+      if (disc.grades) {
+        Object.keys(disc.grades).forEach(stFio => {
+          const oldMap = disc.grades[stFio];
+          const newMap = {};
+          Object.keys(oldMap).forEach(k => {
+            const idx = Number(k);
+            if (idx < colIdx) newMap[idx] = oldMap[idx];
+            else if (idx > colIdx) newMap[idx - 1] = oldMap[idx];
+          });
+          disc.grades[stFio] = newMap;
+        });
+      }
+      await syncSave();
+      renderGradebook();
+    }
     async function setStudentGrade(dIdx, stFio, colIdx) {
       const disc = appData.disciplines[dIdx];
       if (!disc.grades) disc.grades = {};
@@ -758,8 +794,8 @@
       }
 
       let h = `<thead><tr><th class="left">ФИО студента</th>`;
-      disc.columns.forEach(c => {
-        h += `<th><div>${c.date}</div>${c.topic ? `<div style="font-size:11px; font-weight:400; color:#1e40af;">${c.topic}</div>` : ''}</th>`;
+        disc.columns.forEach((c, cIdx) => {
+        h += `<th><div>${c.date} <button type="button" onclick="deleteGradeColumn(${dIdx}, ${cIdx})" style="background:#fee2e2; color:#be123c; border:none; border-radius:4px; padding:1px 5px; font-size:10px; cursor:pointer;">✕</button></div>${c.topic ? `<div style="font-size:11px; font-weight:400; color:#1e40af;">${c.topic}</div>` : ''}</th>`;
       });
       h += `<th>Средний балл</th></tr></thead><tbody>`;
 
